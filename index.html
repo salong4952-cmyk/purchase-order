@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>출고발주서 - GTM본부 채널지원팀</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none}
+input[type=number]{-moz-appearance:textfield}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-thumb{background:#a8c4df;border-radius:2px}
+body{font-family:'Noto Sans KR',sans-serif;background:#eaf1f8;font-size:11px;color:#1e1e1e;margin:0}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);color:#fff;padding:8px 22px;border-radius:6px;font-size:11px;font-weight:500;z-index:9999;box-shadow:0 3px 14px rgba(59,111,160,.35)}
+.hdr{background:linear-gradient(135deg,#2c5f8a,#3b7dba);display:flex;justify-content:space-between;align-items:center;padding:10px 18px;position:sticky;top:0;z-index:50;flex-wrap:wrap;gap:6px}
+.hdr-t{color:#fff;font-size:15px;font-weight:700;letter-spacing:5px}
+.hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hdr-d{color:#c5ddf0;font-size:10px}
+.hb{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#fff;padding:5px 12px;border-radius:4px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.hb:hover{background:rgba(255,255,255,.28)}
+.sbar{max-width:780px;margin:8px auto 0;padding:10px 10px 2px;background:#fff;border-radius:8px 8px 0 0;border:1px solid #d0dfee;border-bottom:none}
+.srow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sg{display:flex;align-items:center;gap:5px}
+.sl{font-size:10px;font-weight:700;color:#2c5f8a;min-width:42px}
+.sd{border:1px solid #b8d0e8;border-radius:4px;padding:5px 8px;font-size:10px;font-family:inherit;background:#f5f9fd;width:130px}
+.sd:focus{outline:none;border-color:#3b7dba}
+.st2{color:#7b93af;font-size:12px;font-weight:700}
+.si{border:1px solid #b8d0e8;border-radius:4px;padding:5px 10px;font-size:10px;font-family:inherit;background:#f5f9fd;width:160px}
+.si:focus{outline:none;border-color:#3b7dba}
+.pb{display:flex;gap:3px;margin-left:4px}
+.pre{background:#e8f0f8;border:1px solid #c8d8e8;padding:4px 10px;border-radius:12px;font-size:9px;cursor:pointer;font-family:inherit;color:#3b6fa0;font-weight:600}
+.pre:hover{background:#d0e2f2}.pre.on{background:#3b7dba;color:#fff;border-color:#3b7dba}
+.sr2{background:#f0f4f8;border:1px solid #c8d8e8;padding:4px 12px;border-radius:4px;font-size:10px;cursor:pointer;font-family:inherit;color:#5a7d9e;font-weight:600}
+.sc2{font-size:10px;color:#7b93af;margin-left:auto;font-weight:500}
+.tabs{max-width:780px;margin:0 auto;padding:0 10px;display:flex;gap:4px;background:#fff;border-left:1px solid #d0dfee;border-right:1px solid #d0dfee;padding-top:4px}
+.stab{flex:1;padding:11px 8px;border:none;border-radius:8px 8px 0 0;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;background:#e4edf5;color:#5a7d9e}
+.stab:hover{background:#d4e2f0}.stab.on{background:#f5f9fd;color:#2c5f8a;box-shadow:0 -2px 8px rgba(44,95,138,.08);border:1px solid #d0dfee;border-bottom:1px solid #f5f9fd;margin-bottom:-1px;position:relative;z-index:1}
+.tc2{background:#c5ddf0;color:#2c5f8a;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700}
+.stab.on .tc2{background:#3b7dba;color:#fff}
+.batch{max-width:780px;margin:0 auto;padding:6px 10px;background:#e8f0f8;border-left:1px solid #d0dfee;border-right:1px solid #d0dfee;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bchk{font-size:10px;font-weight:600;color:#2c5f8a;display:flex;align-items:center;gap:4px;cursor:pointer}
+.bcnt{font-size:10px;color:#3b7dba;font-weight:700}
+.bmail{background:#e67e22;border:none;color:#fff;padding:5px 12px;border-radius:4px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.breq{background:#2c5f8a;border:none;color:#fff;padding:5px 12px;border-radius:4px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.bxl{background:#2c5f8a;border:none;color:#fff;padding:5px 12px;border-radius:4px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.wrap{max-width:780px;margin:0 auto;padding:8px 10px 70px;background:#f5f9fd;min-height:200px;border:1px solid #d0dfee;border-top:none;border-radius:0 0 8px 8px}
+.empty{padding:40px;text-align:center;color:#7b93af;font-size:12px}
+.blk{border:1px solid #c5d8ea;border-radius:5px;margin:8px 0;overflow:hidden;background:#fff}
+.blk-ck{box-shadow:0 0 0 2px #3b7dba;border-color:#3b7dba}
+.blk-h{display:flex;align-items:center;gap:8px;padding:7px 10px;background:linear-gradient(135deg,#e8f0f8,#f0f6fc);border-bottom:1px solid #d0dfee;flex-wrap:wrap}
+.blk-n{font-size:11px;font-weight:700;color:#2c5f8a;flex:1}
+.blk-st{padding:2px 10px;border-radius:10px;font-size:9px;font-weight:700}
+.st-d{background:#fff3cd;color:#856404}.st-r{background:#d1ecf1;color:#0c5460}.st-c{background:#d4edda;color:#155724}
+.blk-tm{font-size:9px;color:#7b93af}
+.r{display:flex;align-items:center;border-bottom:1px solid #e4ecf4;min-height:28px;flex-wrap:wrap}
+.lbl{background:#dce8f3;padding:4px 6px;font-size:9px;font-weight:700;color:#2c5f8a;text-align:center;min-width:58px;align-self:stretch;display:flex;align-items:center;justify-content:center;border-right:1px solid #c8d8e8}
+.lbl.primary{background:#2c5f8a;color:#fff}
+.lbl.vlbl{background:#1a1a1a;color:#f0a050;min-width:72px;font-size:10px;font-weight:700}
+.val{flex:1;padding:3px 6px;font-size:11px;min-width:60px}.val.wide{flex:2}.val.sm{flex:0.6;font-size:10px}
+.inp{width:100%;border:1px solid #c8d8e8;border-radius:3px;padding:4px 8px;font-size:10px;font-family:inherit;background:#f8fbff}
+.inp:focus{border-color:#3b7dba;outline:none;background:#fff}
+.ss{border:1px solid #c8d8e8;border-radius:3px;padding:3px 6px;font-size:10px;font-family:inherit;background:#f8fbff;cursor:pointer}
+.dd{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #b8d0e8;border-radius:4px;box-shadow:0 6px 20px rgba(44,95,138,.15);max-height:180px;overflow-y:auto;z-index:200;margin-top:2px}
+.dd-i{padding:6px 10px;cursor:pointer;border-bottom:1px solid #f0f4f8;display:flex;justify-content:space-between;align-items:center;font-size:10px}
+.dd-i:hover{background:#e8f0f8}.dd-s{font-size:9px;color:#7b93af}.dd-e{padding:12px;text-align:center;color:#a0b4c8;font-size:10px}
+.addr-r{padding:3px 10px;background:#f5f9fd;border-bottom:1px solid #e4ecf4;font-size:9px;color:#5a7d9e;display:flex;gap:8px}
+.addr-c{color:#a0b4c8;font-weight:500}
+.add-r{margin-left:auto;margin-right:6px;background:#e8f0f8;border:1px solid #b8d0e8;padding:3px 10px;border-radius:3px;font-size:9px;cursor:pointer;font-family:inherit;font-weight:600;color:#2c5f8a}
+.tb{width:100%;border-collapse:collapse;font-size:10px}
+.tb th{background:#3b7dba;color:#fff;padding:5px 3px;font-size:8.5px;font-weight:600;text-align:center;border-right:1px solid #5a9ad4;white-space:nowrap}
+.tb td{padding:2px 2px;border-bottom:1px solid #e4ecf4;border-right:1px solid #f0f4f8}
+.ev{background:#f8fbff}.od{background:#f0f6fc}
+.tc{text-align:center;color:#7b93af;font-size:9px}.tr{text-align:right}
+.amt{font-weight:600;color:#2c5f8a;padding-right:5px;font-size:10px}
+.ti{width:100%;border:none;background:transparent;font-size:10px;font-family:inherit;padding:3px;outline:none}
+.ti:focus{background:#fffde7}
+.ts{width:100%;border:none;background:transparent;font-size:9px;font-family:inherit;cursor:pointer;padding:2px 0}
+.xb{background:none;border:none;color:#c0392b;font-size:13px;cursor:pointer;line-height:1;padding:0}
+.tot-r{display:flex;align-items:center;background:#1a1a1a;min-height:28px}
+.tot-l{color:#f0a050;font-size:9px;font-weight:700;padding:0 10px;min-width:60px;text-align:center}
+.tot-v{color:#f0a050;font-size:13px;font-weight:700;padding:0 12px;min-width:100px;text-align:right;border-right:1px solid #333}
+.msg-l{background:#dce8f3;color:#2c5f8a;font-size:9px;font-weight:700;padding:4px 8px;text-align:center;min-width:58px}
+.msg-i{flex:1;border:none;background:#fff;padding:4px 8px;font-size:10px;font-family:inherit;outline:none;color:#1e1e1e}
+.msg-i:focus{background:#fffde7}.msg-i.ro{background:#fff}
+.ds{background:#fff5f5;border-top:2px solid #e74c3c;padding:6px 10px}
+.ds-t{color:#c0392b;font-size:10px;font-weight:700;margin-bottom:4px}
+.ds-r{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.ds-l{font-size:9px;font-weight:600;color:#c0392b;min-width:35px}
+.ds-i{flex:1;border:1px solid #f0a8a8;border-radius:3px;padding:3px 6px;font-size:10px;font-family:inherit;background:#fff}
+.ds-i:focus{border-color:#c0392b;outline:none}.ds-i.w3{flex:3}.ds-v{font-size:10px;color:#1e1e1e}
+.memo-area{padding:8px 10px;background:#f8f9fb;border-top:1px solid #e4ecf4}
+.memo-label{font-size:10px;font-weight:700;color:#2c5f8a;margin-bottom:4px}
+.memo-input{width:100%;border:1px solid #c8d8e8;border-radius:4px;padding:6px 8px;font-size:10px;font-family:inherit;resize:vertical;background:#fff;color:#1e1e1e;outline:none;line-height:1.5}
+.memo-input:focus{border-color:#3b7dba}
+.blk-act{display:flex;gap:5px;padding:6px 10px;background:#f5f9fd;border-top:1px solid #e4ecf4;flex-wrap:wrap}
+.act{border:none;padding:5px 12px;border-radius:4px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.act.save{background:#2c5f8a;color:#fff}.act.done{background:#27ae60;color:#fff}
+.act.dl{background:#e8f0f8;color:#2c5f8a;border:1px solid #b8d0e8}
+.act.del{background:#fdf0f0;color:#c0392b;border:1px solid #f0c8c8}
+.act.rst{background:#f0f6fc;color:#3b7dba;border:1px solid #b8d0e8}
+.add-block{width:100%;padding:10px;background:#fff;border:2px dashed #b8d0e8;border-radius:4px;font-size:12px;font-weight:600;color:#3b7dba;cursor:pointer;font-family:inherit;margin:8px 0}
+.add-block:hover{background:#e8f0f8;border-color:#3b7dba}
+.foot{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#2c5f8a,#3b7dba);display:flex;justify-content:center;gap:8px;padding:7px 14px;box-shadow:0 -2px 10px rgba(44,95,138,.2);z-index:50}
+.fbtn{border:none;padding:8px 20px;border-radius:4px;font-size:11px;cursor:pointer;font-family:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
+.fbtn:hover{background:rgba(255,255,255,.3)}
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;display:flex;align-items:center;justify-content:center}
+.modal{background:#fff;border-radius:8px;padding:20px;max-width:520px;width:92%;box-shadow:0 12px 40px rgba(0,0,0,.2);max-height:90vh;overflow-y:auto}
+.vmodal{max-width:700px}
+.mt2{font-size:14px;font-weight:700;color:#2c5f8a;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #e8f0f8}
+.mr2{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ml2{font-size:10px;font-weight:700;color:#3b7dba;min-width:55px}
+.mv2{font-size:10px;color:#333;flex:1}
+.mbody{background:#f5f9fd;border-radius:4px;padding:10px 14px;margin:10px 0;font-size:11px;line-height:1.7;color:#333}
+.mnum{width:50px;border:1px solid #b8d0e8;border-radius:3px;padding:3px 6px;font-size:11px;text-align:center;font-family:inherit}
+.mbtns{display:flex;gap:6px;margin-top:14px;justify-content:flex-end;flex-wrap:wrap}
+.mb{padding:6px 14px;border-radius:4px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:600;border:none}
+.mb.pri{background:#2c5f8a;color:#fff}.mb.sec{background:#e8f0f8;color:#2c5f8a;border:1px solid #b8d0e8}
+.mb.can{background:#eee;color:#666;border:1px solid #ddd}
+.vnew{background:#f5f9fd;border:1px solid #d0dfee;border-radius:6px;padding:10px;margin-bottom:8px}
+.vnew-t{font-size:11px;font-weight:700;color:#2c5f8a;margin-bottom:6px}
+.vnr{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.vi{border:1px solid #c8d8e8;border-radius:3px;padding:5px 8px;font-size:10px;font-family:inherit;background:#fff;flex:1;min-width:80px}
+.vi:focus{border-color:#3b7dba;outline:none}.vi.w3{flex:3}
+.va{background:#2c5f8a;border:none;color:#fff;padding:5px 14px;border-radius:4px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:600}
+.vlist{max-height:300px;overflow-y:auto;border:1px solid #e4ecf4;border-radius:4px}
+.vrow{padding:6px 10px;border-bottom:1px solid #f0f4f8;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vrow:hover{background:#f5f9fd}
+.vn{font-weight:700;font-size:11px;color:#2c5f8a;min-width:110px}
+.vif{font-size:10px;color:#5a7d9e;min-width:120px}
+.vs2{font-size:10px;color:#3b7dba;font-weight:600;min-width:50px}
+.vad{font-size:9px;color:#7b93af;flex:1}
+.vd{background:none;border:1px solid #f0c8c8;color:#c0392b;font-size:9px;padding:2px 8px;border-radius:3px;cursor:pointer;font-family:inherit;margin-left:auto}
+.memo-panel{position:fixed;left:0;top:48px;width:280px;bottom:40px;background:#fff;border-right:1px solid #d0dfee;display:flex;flex-direction:column;z-index:30;transition:transform .2s}
+.memo-panel.hidden{transform:translateX(-280px)}
+.memo-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:31;background:#2c5f8a;color:#fff;border:none;padding:8px 4px;border-radius:0 6px 6px 0;cursor:pointer;font-size:11px;writing-mode:vertical-rl;font-family:inherit;font-weight:600;letter-spacing:2px;box-shadow:2px 2px 8px rgba(0,0,0,.15)}
+.memo-toggle.shifted{left:280px}
+.memo-hdr{padding:8px 10px;background:#2c5f8a;color:#fff;font-size:11px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.memo-add{background:rgba(255,255,255,.2);border:none;color:#fff;padding:2px 8px;border-radius:3px;font-size:10px;cursor:pointer;font-family:inherit}
+.memo-list{flex:1;overflow-y:auto;padding:6px}
+.memo-item{background:#f8fbff;border:1px solid #e4ecf4;border-radius:4px;padding:6px 8px;margin-bottom:6px;font-size:10px}
+.memo-item:hover{border-color:#3b7dba}
+.memo-date{font-size:8px;color:#7b93af;margin-bottom:3px}
+.memo-text{width:100%;border:none;background:transparent;font-size:11px;font-family:inherit;resize:none;outline:none;line-height:1.5;color:#1e1e1e;min-height:80px}
+.memo-del{position:absolute;top:4px;right:6px;background:none;border:none;color:#ccc;font-size:12px;cursor:pointer;padding:0}
+.memo-del:hover{color:#c0392b}
+.memo-search{width:100%;border:1px solid #d0dfee;border-radius:4px;padding:6px 10px;font-size:10px;font-family:inherit;background:#f8fbff;margin-bottom:6px;outline:none}
+.memo-search:focus{border-color:#3b7dba;background:#fff}
+.memo-color{width:18px;height:18px;border-radius:3px;border:2px solid transparent;cursor:pointer;padding:0}
+.memo-color.active{border-color:#333}
+.memo-star{background:none;border:none;font-size:14px;cursor:pointer;padding:0 2px;line-height:1}
+.memo-starred{border-left:3px solid #f0a050!important;background:#fffdf5!important}
+.memo-item.red .memo-text{color:#c0392b}
+.memo-item.blue .memo-text{color:#2c5f8a}
+</style>
+</head>
+<body>
+<button class="memo-toggle shifted" id="memo-btn" onclick="toggleMemo()">📝메모</button>
+<div class="memo-panel" id="memo-panel">
+<div class="memo-hdr"><span>📝 메모장</span><button class="memo-add" onclick="addMemo()">＋ 새 메모</button></div>
+<div style="padding:6px 8px 0"><input class="memo-search" id="memo-search" placeholder="🔍 메모 검색..." oninput="renderMemos()"></div>
+<div class="memo-list" id="memo-list"></div>
+</div>
+<div id="toast" style="position:fixed;top:12px;left:50%;transform:translateX(-50%);color:#fff;padding:8px 22px;border-radius:6px;font-size:11px;font-weight:500;z-index:9999;display:none"></div>
+<div class="hdr"><span class="hdr-t">출 고 발 주 서</span><div class="hdr-r"><span class="hdr-d" id="hdr-date"></span>
+<button class="hb" onclick="showVendorMgr()">🏢 거래처</button>
+<button class="hb" onclick="showPM()">📦 상품코드</button>
+<button class="hb" onclick="dlXlsx(getCurrentList())">⬇ 엑셀</button>
+<button class="hb" style="background:#27ae60;border-color:#27ae60" onclick="loadFromSheet()">🔄 시트 불러오기</button>
+<button class="hb" onclick="manualSync()">☁ 시트 저장</button>
+</div></div>
+<div style="max-width:780px;margin:4px auto 0;padding:4px 12px;background:#d1ecf1;border-radius:4px;font-size:9px;color:#0c5460;display:flex;justify-content:space-between;align-items:center"><span>☁ 구글시트 연동</span><span id="sync-bar">대기중</span></div>
+<div class="sbar"><div class="srow"><div class="sg"><label class="sl">발주일</label><input type="date" class="sd" id="sf-from" onchange="render()"><span class="st2">~</span><input type="date" class="sd" id="sf-to" onchange="render()"></div><div class="pb"><button class="pre" onclick="setPreset(0)">오늘</button><button class="pre on" id="pre7" onclick="setPreset(7)">1주일</button><button class="pre" onclick="setPreset(30)">1개월</button><button class="pre" onclick="setPreset(90)">3개월</button></div></div>
+<div class="srow"><div class="sg"><label class="sl">거래처명</label><input class="si" id="sf-vendor" placeholder="거래처명 검색" oninput="render()"></div><button class="sr2" onclick="resetSearch()">초기화</button><span class="sc2" id="search-cnt"></span></div></div>
+<div class="tabs" id="tabs-area"></div><div id="batch-area"></div><div class="wrap" id="content"></div>
+<div class="mbg" id="mail-modal" style="display:none" onclick="closeMail()"><div class="modal" onclick="event.stopPropagation()">
+<div class="mt2" id="mail-title">📧 일괄 메일 발송</div>
+<div class="mr2"><span class="ml2">받는 사람</span><span class="mv2">김혜영 &lt;khy4952@computer.co.kr&gt;</span></div>
+<div class="mr2"><span class="ml2">참조</span><span class="mv2">김세형; 김민선; 반우영</span></div>
+<div class="mr2"><span class="ml2">제목</span><span class="mv2" id="mail-subj"></span></div>
+<div class="mbody"><p>안녕하세요.</p><p>DJI Enterprise 제품의 발주를 첨부와 같이 요청드립니다.</p>
+<p style="color:#7b93af;font-size:10px;margin-top:8px">💡 EML 파일이 다운로드됩니다. 더블클릭하면 아웃룩에서 발주서가 자동 첨부된 메일이 열립니다.</p>
+<div id="mail-list" style="margin-top:8px;font-size:10px;color:#2c5f8a"></div></div>
+<div class="mr2"><span class="ml2">차수</span><input type="number" class="mnum" id="mail-num" value="1" min="1" onchange="updateMailSubj()"><span style="font-size:10px;color:#888">차</span></div>
+<div class="mbtns"><button class="mb sec" onclick="dlXlsx(mailBlocks)">⬇ 엑셀만</button><button class="mb pri" onclick="confirmMail()">📧 발주서 첨부 메일 생성</button><button class="mb can" onclick="closeMail()">취소</button></div></div></div>
+<div class="mbg" id="vm-modal" style="display:none" onclick="closeVM()"><div class="modal vmodal" onclick="event.stopPropagation()">
+<div class="mt2">🏢 거래처 관리 <span id="vm-cnt" style="font-size:11px;color:#7b93af;font-weight:400"></span></div>
+<div class="vnew"><div class="vnew-t">신규 거래처 등록</div><div class="vnr"><input class="vi" id="nv-name" placeholder="거래처명 *"><input class="vi" id="nv-contact" placeholder="담당자"><input class="vi" id="nv-phone" placeholder="연락처"><select class="vi" id="nv-sales"><option value="">매출담당자</option><option>반우영</option><option>한재윤</option></select></div><div class="vnr"><input class="vi w3" id="nv-addr" placeholder="주소"><button class="va" onclick="addNewVendor()">＋ 추가</button></div></div>
+<div style="padding:6px 0"><input class="vi w3" id="vm-search" placeholder="거래처명 검색" oninput="renderVM()"></div>
+<div class="vlist" id="vm-list"></div><div style="text-align:right;margin-top:10px"><button class="mb pri" onclick="closeVM()">닫기</button></div></div></div>
+<div class="mbg" id="pm-modal" style="display:none" onclick="closePM()"><div class="modal vmodal" onclick="event.stopPropagation()">
+<div class="mt2">📦 DJI ENT 상품 벤더코드 관리 <span id="pm-cnt" style="font-size:11px;color:#7b93af;font-weight:400"></span></div>
+<div class="vnew"><div class="vnew-t">신규 상품 등록</div><div class="vnr"><input class="vi" style="flex:3" id="np-name" placeholder="상품명 (PRDT_NM) *"><input class="vi" style="flex:1" id="np-code" placeholder="벤더코드 (PRDT_MODEL_NM) *"><button class="va" onclick="addNewProduct()">＋ 추가</button></div></div>
+<div style="padding:6px 0"><input class="vi w3" id="pm-search" placeholder="상품명 또는 벤더코드 검색" oninput="renderPM()"></div>
+<div style="display:flex;padding:5px 10px;background:#f0f4f8;border:1px solid #e4ecf4;border-bottom:none;border-radius:4px 4px 0 0;font-size:9px;font-weight:700;color:#5a7d9e"><div style="min-width:28px;text-align:center">No</div><div style="flex:2;min-width:280px">상품명 (PRDT_NM)</div><div style="min-width:110px">벤더코드 (PRDT_MODEL_NM)</div><div style="min-width:40px"></div></div>
+<div class="vlist" id="pm-list" style="max-height:350px;border-radius:0 0 4px 4px"></div>
+<div style="text-align:right;margin-top:10px"><button class="mb pri" onclick="closePM()">닫기</button></div></div></div>
+<div class="foot"><button class="fbtn" onclick="dlXlsx(getCurrentList())">⬇ 엑셀 다운로드</button></div>
+
+<script>
+const API_URL="https://script.google.com/macros/s/AKfycbyoVuRSBhB6sX1WSwiOfaiREiNUiMJRi2fPIXg3spylkkkgIJWlb_V1NnvFgUhZyljK/exec";
+const INIT_VENDORS = [
+{code:"CM202006250006",name:"(주)가이온",address:"경기 안양시 동안구 시민대로327번길 24, 더프라임빌딩 8층 ABC (AI 빅데이터센터)",contact:"전재유 과장",phone:"010-2623-8794",sales:"반우영"},
+{code:"CM202512230000",name:"(주)넥스테이지",address:"경기 성남시 수정구 청계산로 686, 4층 425호(고등동, 반도아이비밸리)",contact:"김종헌 대표",phone:"010-7767-5575",sales:"반우영"},
+{code:"CM202305020001",name:"(주)에코로보텍",address:"인천 서구 북항단지로 119, B동 1층 / 에코로보텍",contact:"이성재 이사",phone:"010-6727-2404",sales:"반우영"},
+{code:"CM201406040720",name:"(주)코세코",address:"서울 양천구 목동로1길 34(신정동) (주)코세코",contact:"허윤영 주임",phone:"010-3148-6358",sales:"한재윤"},
+{code:"CM202101110005",name:"(주)한빛드론",address:"인천 서구 북항로193번길 84, 한빛드론 물류창고 / 한빛드론",contact:"현한석 대리",phone:"010-5442-1268",sales:"한재윤"},
+{code:"CM202512190002",name:"데일리아카데미",address:"경북 울진군 울진읍 연호로 23 (읍내리, 울진군재향군인회) 데일리아카데미 1층",contact:"장현칠 대표",phone:"010-2322-7640",sales:"반우영"},
+{code:"CM202511110002",name:"산들애항공",address:"인천 강화군 강화읍 강화대로470번길 2 (새로나이발관) 1층 3호",contact:"김근용 대표",phone:"010-8938-3259",sales:"반우영"},
+{code:"CM202511180005",name:"씨엘파트너(주)",address:"경기 군포시 공단로140번길 38 405호",contact:"송근목 대표",phone:"010-5536-2430",sales:"한재윤"},
+{code:"CM202303170000",name:"알씨스토어",address:"충남 천안시 서북구 시청로 229, 건물1동중2층(백석동) 알씨스토어",contact:"홍희화 대표",phone:"010-6438-2630",sales:"반우영"},
+{code:"CM202303310016",name:"엑스캅터 주식회사",address:"서울특별시 강서구 강서로 17길 78(화곡동), 엑스캅터",contact:"장문기 대표",phone:"010-8737-1678",sales:"반우영"},
+{code:"CM202205250008",name:"영인모빌리티 주식회사",address:"경기 안양시 동안구 안양천동로 60, 영린빌딩 2층 / 영인모빌리티",contact:"김기환 팀장",phone:"010-6727-2404",sales:"반우영"},
+{code:"CM202512080000",name:"주식회사 더픽트",address:"강원특별자치도 춘천시 효자로 144 픽트스퀘어",contact:"박세영 팀장",phone:"010-9874-7495",sales:"한재윤"},
+{code:"CM202511270004",name:"주식회사 리맵",address:"대전광역시 유성구 테크노1로 75, 306호 / 리맵",contact:"박종섭 팀장",phone:"010-4227-4036",sales:"반우영"},
+{code:"CM202103050009",name:"주식회사 비아이티코퍼레이션",address:"전북 전주시 덕진구 오송로 9 2층 빛드론",contact:"송명진 실장",phone:"010-2353-7757",sales:"한재윤"},
+{code:"CM202511200004",name:"주식회사 솔빛",address:"경기도 광주시 양벌로 41-1 / 솔빛",contact:"주한일 부장",phone:"010-9376-9197",sales:"반우영"},
+{code:"CM202302200000",name:"효로로몰",address:"서울 금천구 가산동 554-2 가산한화비즈메트로 2차 1213호",contact:"김효석 대표",phone:"010-6403-8349",sales:"반우영"},
+{code:"CM202105260003",name:"주식회사 엠지아이티",address:"경남 창원시 의창구 차룡로48번길 44, 8층 811호(팔용동,창원스마트업타워) / 엠지아이티",contact:"이행신 대리",phone:"010-2251-8843",sales:"한재윤"},
+{code:"CM202510140002",name:"주식회사 엔젤스윙",address:"서울 서초구 강남대로 311 (한화생명보험빌딩), 드림플러스 1402호 / 엔젤스윙",contact:"전승열 매니저",phone:"010-9120-2363",sales:"한재윤"},
+{code:"CM201911080002",name:"주식회사 헬셀",address:"경기도 하남시 미사대로 540, 한강미사2차 B동 330호 / 헬셀",contact:"한영희 대리",phone:"010-9268-4182",sales:"한재윤"},
+{code:"CM202512030003",name:"테이슨",address:"경기 과천시 과천대로7길 33 (디 테크 타워 과천)",contact:"김영우 대표",phone:"010-3036-4501",sales:"한재윤"}
+];
+const INIT_PRODUCTS = [
+{name:"[DJI ENT] DJI D-RTK 3 Relay Fixed Deployment Version_DEMO",code:"6937224104785"},
+{name:"[DJI ENT] DJI D-RTK 3 Multifunctional Station",code:"6937224104792"},
+{name:"[DJI ENT] DJI D-RTK 3 Survey Pole and Tripod kit",code:"6937224104808"},
+{name:"[DJI ENT] DJI D-RTK 3 Relay Fixed Deployment Version",code:"6937224104815"},
+{name:"[DJI ENT] DJI D-RTK 3 Multifunctional Station_DEMO",code:"6937224104822"},
+{name:"[DJI ENT] DJI AS1 Speaker",code:"6937224105812"},
+{name:"[DJI ENT] DJI AL1 Spotlight",code:"6937224105829"},
+{name:"[DJI ENT] DJI Matrice 4 Series Carrying Case Strap",code:"6937224106345"},
+{name:"[DJI ENT] DJI Matrice 4D Series 240W Charging Hub",code:"6937224106352"},
+{name:"[DJI ENT] DJI Matrice 4TD_DEMO",code:"6937224106369"},
+{name:"[DJI ENT] DJI Matrice 4TD (KR) SP Plus Combo",code:"6937224106383"},
+{name:"[DJI ENT] DJI 240W Power Adapter (KR)",code:"6937224106406"},
+{name:"[DJI ENT] DJI Matrice 4D Series Low-Noise Anti-lce Propellers",code:"6937224106420"},
+{name:"[DJI ENT] DJI Matrice 4D Series Carrying Case (Special accessory for demo unit only)",code:"6937224106437"},
+{name:"[DJI ENT] DJI Matrice 4D (KR) SP Plus Combo",code:"6937224106482"},
+{name:"[DJI ENT] DJI Matrice 4D_DEMO",code:"6937224106499"},
+{name:"[DJI ENT] DJI Care Enterprise Basic（D-RTK 3 Multifunctional Station） KR",code:"6937224106697"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(DJI Matrice 4T) KR",code:"6937224106734"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(DJI Matrice 4E) KR",code:"6937224106765"},
+{name:"[DJI ENT] DJI Care Enterprise Plus（D-RTK 3 Multifunctional Station） KR",code:"6937224107007"},
+{name:"[DJI ENT] DJI Care Enterprise Basic 2-Year Plan（D-RTK 3 Multifunctional Station） KR",code:"6937224107014"},
+{name:"[DJI ENT] DJI Matrice 4D Series Battery",code:"6937224107649"},
+{name:"[DJI ENT] DJI Dock 3_DEMO",code:"6937224108073"},
+{name:"[DJI ENT] DJI DOCK3",code:"6937224108080"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(DJI Matrice 4TD) KR",code:"6937224108394"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(DJI Matrice 4D) KR",code:"6937224108462"},
+{name:"[DJI ENT] DJI Dock 3 Vehicle-Mounted Gimbal Mount",code:"6937224109902"},
+{name:"[DJI ENT] DJI Zenmuse V1_DEMO",code:"6937224110618"},
+{name:"[DJI ENT] DJI Zenmuse V1",code:"6937224110625"},
+{name:"[DJI ENT] DJI Zenmuse S1_DEMO",code:"6937224110632"},
+{name:"[DJI ENT] DJI Zenmuse S1",code:"6937224110649"},
+{name:"[DJI ENT] DJI Matrice 4 Obstacle Sensing Module",code:"6937224113381"},
+{name:"[DJI ENT] DJI Matrice 4D(DJI RC Plus 2 Enterprise (KR)) SP Plus+ Combo",code:"6937224115347"},
+{name:"[DJI ENT] DJI Matrice 4D (DJI RC Plus 2 Enterprise (KR)) SP Plus Combo",code:"6937224115347"},
+{name:"[DJI ENT] DJI Matrice 4TD (DJI RC Plus 2 Enterprise (KR)) SP Plus+ Combo",code:"6937224115422"},
+{name:"[DJI ENT] DJI Matrice 4TD (DJI RC Plus 2 Enterprise (KR)) SP Plus Combo",code:"6937224115422"},
+{name:"[DJI ENT] DJI FlightHub 2 Enterprise Version 1 Year (1 Device)",code:"6937224116450"},
+{name:"[DJI ENT] DJI FlightHub 2 Livestream Minutes (100,000) Recharge",code:"6937224116481"},
+{name:"[DJI ENT] DJI FlightHub 2 Enterprise Version 3Years (1Device)",code:"6937224116498"},
+{name:"[DJI ENT] DJI FlightHub 2 Storage Space (5TB) Upgrade",code:"6937224116634"},
+{name:"[DJI ENT] DJI FlightHub 2 Enterprise Version Online Device Expansion (1 Device)",code:"6937224116665"},
+{name:"[DJI ENT] DJI 4G Private Server Deployment License",code:"6937224117181"},
+{name:"[DJI ENT] DJI 4G Private Server Upgrade License",code:"6937224117198"},
+{name:"[DJI ENT] DJI Care Enterprise Basic 2-Year Plan（Zenmuse S1）KR",code:"6937224119949"},
+{name:"[DJI ENT] DJI Care Enterprise Plus（Zenmuse S1）KR",code:"6937224119956"},
+{name:"[DJI ENT] DJI Care Enterprise Basic（Zenmuse V1） KR",code:"6937224119963"},
+{name:"[DJI ENT] DJI Care Enterprise Plus（Zenmuse V1）KR",code:"6937224119970"},
+{name:"[DJI ENT] DJI Care Enterprise Basic 2-Year Plan（Zenmuse V1） KR",code:"6937224119987"},
+{name:"[DJI ENT] DJI Care Enterprise Basic（Zenmuse S1）KR",code:"6937224119994"},
+{name:"[DJI ENT] DJI Matrice 400_Demo",code:"6937224120556"},
+{name:"[DJI ENT] DJI Matrice 400 (KR) SP Plus Combo",code:"6937224120570"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(DJI Matrice 400) KR",code:"6937224120709"},
+{name:"[DJI ENT] DJI Care Enterprise Plus（DJI Matrice 400）KR",code:"6937224120709"},
+{name:"[DJI ENT] DJI Matrice 400 Dual Gimbal Connector",code:"6937224123601"},
+{name:"[DJI ENT] DJI Matrice 400 2510F Propeller",code:"6937224123618"},
+{name:"[DJI ENT] DJI Matrice 400 TB100 Intelligent Flight Battery",code:"6937224123625"},
+{name:"[DJI ENT] DJI Matrice 400 Gimbal Damper",code:"6937224123632"},
+{name:"[DJI ENT] DJI SKYPORT V3 Coaxial Cable Kit",code:"6937224123656"},
+{name:"[DJI ENT] DJI E-Port V2 Coaxial Cable Kit",code:"6937224123663"},
+{name:"[DJI ENT] DJI E-Port V2 Development Kit",code:"6937224123670"},
+{name:"[DJI ENT] DJI BS100 Intelligent Battery Station",code:"6937224123687"},
+{name:"[DJI ENT] DJI SKYPORT V3 Adapter Set",code:"6937224123700"},
+{name:"[DJI ENT] DJI RC Plus 2 sub2G SDR Module",code:"6937224123717"},
+{name:"[DJI ENT] DJI Matrice 400 TB100C Tethered Battery",code:"6937224123731"},
+{name:"[DJI ENT] DJI Matrice 400 Third Gimbal Connector",code:"6937224123748"},
+{name:"[DJI ENT] DJI Manifold 3 Accessory Kit (Matrice 400)",code:"6937224124219"},
+{name:"[DJI ENT] DJI Manifold 3 Accessory Kit (Matrice 4 Series)",code:"6937224124226"},
+{name:"[DJI ENT] DJI Manifold 3 Accessory Kit (Matrice 4D Series)",code:"6937224124233"},
+{name:"[DJI ENT] DJI FlightHub 2 On-Premises Version Device Expansion Package(1 Device)-oversea",code:"6937224124837"},
+{name:"[DJI ENT] DJI FlightHub 2 On-Premises Version Basic Package(1 Device)-oversea",code:"6937224124844"},
+{name:"[DJI ENT] DJI FlightHub 2 On-Premises Version Upgraded Validity Period Extension Package(1Year1device)-oversea",code:"6937224124851"},
+{name:"[DJI ENT] DJI FlightHub 2 On-Premises Version Device Expansion Package(5 Devices)-oversea",code:"6937224124868"},
+{name:"[DJI ENT] DJI Manifold 3",code:"6937224124981"},
+{name:"[DJI ENT] DJI Matrice 4 Series Battery Charging Hub(200W)",code:"6937224125643"},
+{name:"[DJI ENT] DJI Terra - Standard - 1Year (Offline)",code:"6937224126626"},
+{name:"[DJI ENT] DJI Terra - Standard to Flagship Version Upgrade Package (Offline)",code:"6937224126657"},
+{name:"[DJI ENT] DJI Terra - Flagship - Permanent (Offline)",code:"6937224126664"},
+{name:"[DJI ENT] DJI Terra - Standard - Permanent (Offline)",code:"6937224126695"},
+{name:"[DJI ENT] DJI Terra Standard+DJI Modify Flagship-Permanent",code:"6937224126848"},
+{name:"[DJI ENT] DJI Terra Standard + DJI Modify Flagship - Permanent",code:"6937224126848"},
+{name:"[DJI ENT] DJI Modify-Flagship-Permanent",code:"6937224126855"},
+{name:"[DJI ENT] DJI Modify - Flagship - Permanent",code:"6937224126855"},
+{name:"[DJI ENT] DJI Terra - Flagship - Permanent",code:"6937224126862"},
+{name:"[DJI ENT] DJI Terra Flagship + DJI Modify Flagship - Permanent",code:"6937224126886"},
+{name:"[DJI ENT] DJI Terra - Standard to Flagship Version Upgrade Package (Online)",code:"6937224126923"},
+{name:"[DJI ENT] DJI Terra-Standard-Permanent",code:"6937224126947"},
+{name:"[DJI ENT] DJI Terra - Standard - Permanent",code:"6937224126947"},
+{name:"[DJI ENT] DJI Terra-Edu-Permanent-10 Control Devices",code:"6937224126954"},
+{name:"[DJI ENT] DJI Terra - Edu. - Permanent - 10 Control Devices",code:"6937224126954"},
+{name:"[DJI ENT] DJI Terra - Standard - 1Year",code:"6937224128613"},
+{name:"[DJI ENT] DJI Terra-Flagship-1Year",code:"6937224128620"},
+{name:"[DJI ENT] DJI Mavic 3 Thermal （KR）SP",code:"6937224128972"},
+{name:"[DJI ENT] DJI Zenmuse L3_Demo",code:"6937224133761"},
+{name:"[DJI ENT] DJI Zenmuse L3 (KR) SP Plus",code:"6937224133778"},
+{name:"[DJI ENT] DJI FlightHub 2 AIO Dongle(1 Device)(Overseas)",code:"6937224134928"},
+{name:"[DJI ENT] DJI FlightHub 2 AIO Combo(Overseas Standard)",code:"6937224134928"},
+{name:"[DJI ENT] DJI Care Enterprise Basic ( M3TA ) KR",code:"6937224136656"},
+{name:"[DJI ENT] DJI Care Enterprise Plus ( M3TA ) KR",code:"6937224136809"},
+{name:"[DJI ENT] DJI Care Enterprise Plus (L3) KR",code:"6937224139039"},
+{name:"[DJI ENT] DJI FlightHub 2 AIO Dongle(1 Device)(Overseas Standard Demo Unit)",code:"6937224139923"},
+{name:"[DJI ENT] DJI FlightHub 2 AIO",code:"6937224140691"},
+{name:"[DJI ENT] DJI FilghtHub2 On-Premises Deployment & Operations 3 Days Staffing Services（Oversea）",code:"6937224140912"},
+{name:"[DJI ENT] DJI FilghtHub2 On-Premises Deployment & Operations Extra Day Staffing Services（Oversea）",code:"6937224140929"},
+{name:"[DJI ENT] DJI Modify-Flagship-1Year",code:"6937224143005"},
+{name:"[DJI ENT] DJI Terra Standard+DJI Modify Flagship-1Year",code:"6937224143012"},
+{name:"[DJI ENT] DJI SDK Round Ribbon Cable Set",code:"6941565906151"},
+{name:"[DJI ENT] DJI Zenmuse P1",code:"6941565910868"},
+{name:"[DJI ENT] DJI Care Enterprise Plus Upgrade（M2EA）KR",code:"6941565912060"},
+{name:"[DJI ENT] DJI MATRICE 300 SERIES-PART18-CSM Radar",code:"6941565912114"},
+{name:"[DJI ENT] DJI Terra Cluster Overseas Permanent 1 set (3 Nodes)",code:"6941565915283"},
+{name:"[DJI ENT] DJI Terra Cluster additional node package Overseas Permanent (1 Node)",code:"6941565915313"},
+{name:"[DJI ENT] DJI Mavic 3 Intelligent Flight Battery",code:"6941565922816"},
+{name:"[DJI ENT] DJI Mavic 3 Battery Charging Hub(100W)",code:"6941565922984"},
+{name:"[DJI ENT] DJI RC Plus",code:"6941565924698"},
+{name:"[DJI ENT] DJI Cellular Dongle Installation Kit (for DJI Mavic 3)",code:"6941565925923"},
+{name:"[DJI ENT] DJI MATRICE 30 SERIES-PART08-TB30 Intelligent Flight Battery",code:"6941565927620"},
+{name:"[DJI ENT] DJI Care Enterprise Basic (Matrice 30) KR",code:"6941565929945"},
+{name:"[DJI ENT] DJI Care Enterprise Plus (Matrice 30) KR",code:"6941565930026"},
+{name:"[DJI ENT] DJI Care Enterprise Basic(Matrice 30T) KR",code:"6941565930088"},
+{name:"[DJI ENT] DJI Care Enterprise Basic ( Matrice 30T ) KR",code:"6941565930088"},
+{name:"[DJI ENT] DJI Care Enterprise Plus（H20N） KR",code:"6941565930095"},
+{name:"[DJI ENT] DJI Care Enterprise Basic（H20N） KR",code:"6941565930118"},
+{name:"[DJI ENT] DJI RC Plus Strap Bracket Kit",code:"6941565930163"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(Matrice 30T) KR",code:"6941565930187"},
+{name:"[DJI ENT] DJI MATRICE 30 SERIES-PART09-1671 Propeller",code:"6941565930743"},
+{name:"[DJI ENT] DJI MATRICE 30 SERIES-PART10-1676 High Altitude Propeller",code:"6941565930750"},
+{name:"[DJI ENT] DJI Care Enterprise Plus (Mavic 3E) KR",code:"6941565943118"},
+{name:"[DJI ENT] DJI Care Enterprise Basic (Mavic 3E) KR",code:"6941565943170"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(Mavic 3T) KR",code:"6941565943187"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(Mavic 3M) KR",code:"6941565943293"},
+{name:"[DJI ENT] DJI Care Enterprise Basic(Mavic 3T) KR",code:"6941565943873"},
+{name:"[DJI ENT] DJI Care Enterprise Basic（Mavic 3T） KR",code:"6941565943873"},
+{name:"[DJI ENT] DJI Care Enterprise Basic(Mavic 3M) KR",code:"6941565944085"},
+{name:"[DJI ENT] DJI Mavic 3 Enterprise (KR）SP",code:"6941565944177"},
+{name:"[DJI ENT] DJI Mavic 3 Enterprise Series-PART 01-RTK Module",code:"6941565944788"},
+{name:"[DJI ENT] DJI Mavic 3 Enterprise Series-PART 02-Speaker",code:"6941565944795"},
+{name:"[DJI ENT] DJI Mavic 3 Enterprise Series-PART 05-Battery Kit",code:"6941565944825"},
+{name:"[DJI ENT] DJI USB-C Power Adapter(100W)(KR)",code:"6941565944917"},
+{name:"[DJI ENT] DJI Mavic 3 Enterprise Series-PART 03-Propellers",code:"6941565944924"},
+{name:"[DJI ENT] DJI Cellular Dongle",code:"6941565950154"},
+{name:"[DJI ENT] DJI Mavic 3 Multispectral (KR)SP",code:"6941565950505"},
+{name:"[DJI ENT] DJI TB65 Intelligent Flight Battery",code:"6941565960146"},
+{name:"[DJI ENT] DJI BS65 Intelligent Battery Station（General）",code:"6941565960498"},
+{name:"[DJI ENT] DJI FlightHub 2 Livestream Minutes Recharge Package",code:"6941565960788"},
+{name:"[DJI ENT] DJI FlightHub 2 Mapping Images Recharge Package",code:"6941565960818"},
+{name:"[DJI ENT] DJI FlightHub 2 Professional Version (12 Month Plan)",code:"6941565960887"},
+{name:"[DJI ENT] DJI FlightHub 2 Professional Version (1Month Plan)",code:"6941565960900"},
+{name:"[DJI ENT] DJI FlightHub 2 Professional Version (1 Month Plan)",code:"6941565960900"},
+{name:"[DJI ENT] DJI FlightHub 2 Storage Space Upgrade Package",code:"6941565960917"},
+{name:"[DJI ENT] DJI Matrice 350 RTK 2110s Propellers (Pair)",code:"6941565961167"},
+{name:"[DJI ENT] DJI MATRICE 350 RTK（KR）SP Combo",code:"6941565961389"},
+{name:"[DJI ENT] DJI E-Port Development Kit",code:"6941565961945"},
+{name:"[DJI ENT] DJI Matrice 350 RTK Gimbal Damper",code:"6941565961976"},
+{name:"[DJI ENT] DJI Care Enterprise Plus (Matrice 350 RTK) KR",code:"6941565962782"},
+{name:"[DJI ENT] DJI Care Enterprise Basic (Matrice 350 RTK) KR",code:"6941565962836"},
+{name:"[DJI ENT] DJI Matrice 350 RTK 2112 High-Altitude Low-Noise Propellers (Pair)",code:"6941565965547"},
+{name:"[DJI ENT] DJI Cellular Dongle 2",code:"6941565966995"},
+{name:"[DJI ENT] DJI Mavic 3 Enterprise Series Low-Noise Propellers",code:"6941565971319"},
+{name:"[DJI ENT] DJI Zenmuse L2 (KR) SP Plus Combo ",code:"6941565971777"},
+{name:"[DJI ENT] DJI Matrice 3D (KR) SP Plus",code:"6941565974723"},
+{name:"[DJI ENT] DJI Matrice 3TD (KR) SP Plus",code:"6941565974747"},
+{name:"[DJI ENT] DJI Dock 2(Overseas Edition)",code:"6941565974853"},
+{name:"[DJI ENT] DJI RC Pro Enterprise",code:"6941565974891"},
+{name:"[DJI ENT] DJI Matrice 3D Series Propellers",code:"6941565975157"},
+{name:"[DJI ENT] DJI Matrice 3D Series Intelligent Flight Battery",code:"6941565975164"},
+{name:"[DJI ENT] DJI Care Enterprise Basic (L2) KR",code:"6941565975645"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(L2) KR",code:"6941565975690"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(DJI Matrice 3TD) KR",code:"6941565982360"},
+{name:"[DJI ENT] DJI Care Enterprise Basic（DJI Matrice 3TD） KR",code:"6941565982506"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(DJI Matrice 3D) KR",code:"6941565982568"},
+{name:"[DJI ENT] DJI Care Enterprise Plus（DJI Matrice 3D） KR",code:"6941565982568"},
+{name:"[DJI ENT] DJI Care Enterprise Basic(DJI Matrice 3D) KR",code:"6941565982681"},
+{name:"[DJI ENT] DJI Zenmuse H30T (KR) SP Plus Combo",code:"6941565983091"},
+{name:"[DJI ENT] DJI Zenmuse H30T_DEMO",code:"6941565983107"},
+{name:"[DJI ENT] DJI Zenmuse H30 (KR) SP Plus Combo",code:"6941565983114"},
+{name:"[DJI ENT] DJI Zenmuse H30_DEMO",code:"6941565983121"},
+{name:"[DJI ENT] DJI RC Plus 2",code:"6941565984197"},
+{name:"[DJI ENT] DJI Zenmuse H30T Infrared Density Filter",code:"6941565984968"},
+{name:"[DJI ENT] DJI Care Enterprise Plus(H30T) KR",code:"6941565988546"},
+{name:"[DJI ENT] DJI Care Enterprise Plus（H30T） KR",code:"6941565988546"},
+{name:"[DJI ENT] DJI Care Enterprise Basic(H30) KR",code:"6941565988560"},
+{name:"[DJI ENT] DJI Care Enterprise Plus（H30） KR",code:"6941565988737"},
+{name:"[DJI ENT] DJI Care Enterprise Basic(H30T) KR",code:"6941565988744"},
+{name:"[DJI ENT] DJI Matrice 350 RTK 4G Dongle Kit (LTE USB MODEM)",code:"6941565989765"},
+{name:"[DJI ENT] DJI Matrice 30 Series 4G Dongle Kit (LTE USB MODEM)",code:"6941565989772"},
+{name:"[DJI ENT] DJI Storage Case for H30 Series",code:"6941565989918"},
+{name:"[DJI ENT] DJI RC Plus 2 Strap and Bracket Kit",code:"6941565989956"},
+{name:"[DJI ENT] DJI Matrice 3D Series Charging Kit",code:"6941565991690"},
+{name:"[DJI ENT] DJI Matrice 4T (KR) SP Plus",code:"6941565994172"},
+{name:"[DJI ENT] DJI Matrice 4T_DEMO",code:"6941565994219"},
+{name:"[DJI ENT] DJI Matrice 4 Series Battery",code:"6941565994257"},
+{name:"[DJI ENT] DJI Matrice 4 Series Propellers Guard",code:"6941565994264"},
+{name:"[DJI ENT] DJI Matrice 4 Series Low-Noise Propellers",code:"6941565994271"},
+{name:"[DJI ENT] DJI SDK encryption chip",code:"6941565994288"},
+{name:"[DJI ENT] DJI Matrice 4 Series Propellers",code:"6941565994301"},
+{name:"[DJI ENT] DJI Matrice 4E (KR) SP Plus",code:"6941565998040"},
+{name:"[DJI ENT] DJI Matrice 4E_DEMO",code:"6941565998095"},
+{name:"[DJI ENT] DJI Payload Software Development Kit 2.0",code:"6958265100819"},
+{name:"[DJI ENT] DJI Payload SDK  Skyport 2.0",code:"6958265100826"},
+{name:"[DJI ENT] DJI SKYPORT V2 Electronic Cable Suit",code:"6958265100901"},
+{name:"[DJI ENT] DJI SKYPORT V2 Coaxial Cable Suit",code:"6958265100918"},
+{name:"[DJI ENT] DJI X-PORT CARRYING CASE",code:"6958265126857"},
+{name:"[DJI ENT] DJI WB37 Intelligent Battery",code:"6958265145827"},
+{name:"[DJI ENT] DJI Zenmuse X7 PART3 DJI DL 35mm F2.8 LS ASPH Lens",code:"6958265154669"},
+{name:"[DJI ENT] DJI Zenmuse X7 PART4 DJI DL 50mm F2.8 LS ASPH Lens",code:"6958265154676"},
+{name:"[DJI ENT] DJI Zenmuse X7 PART2 DJI DL 24mm F2.8 LS ASPH Lens",code:"6958265154980"},
+{name:"[DJI ENT] DJI Enterprise X-Port",code:"6958265199974"}
+];
+
+let vendors=JSON.parse(JSON.stringify(INIT_VENDORS));
+let products=JSON.parse(JSON.stringify(INIT_PRODUCTS));
+const CAT=["HW","SW","HW+SW","판촉사은품","기타"];
+const PAY=["현금매출","일반여신"];
+const SHIP=["택배","차량","퀵","방문수령","기타"];
+const SALES_LIST=["반우영","한재윤"];
+let _u=1,tab="작성중",drafts=[],requested=[],completed=[],dailyN=1,mailBlocks=[],memos=[];
+const uid=()=>_u++;
+const pad=n=>String(n).padStart(2,"0");
+const ds=()=>{const d=new Date();return d.getFullYear()+"."+pad(d.getMonth()+1)+"."+pad(d.getDate())};
+const ts=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())};
+const fmt=n=>n?n.toLocaleString("ko-KR"):"";
+const esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const mkItem=()=>({id:uid(),cat:"",name:"",vc:"",qty:0,price:0,sw:"",note:""});
+const mkBlock=()=>({id:uid(),vendor:null,pay:"",ship:"",direct:false,salesPerson:"",items:[mkItem()],msg:"",memo:"",ds_to:"",ds_addr:"",ds_tel:"",date:"",time:"",status:"작성중",checked:false,orderConfirmed:false});
+const tot=b=>b.items.reduce((s,i)=>s+i.qty*i.price,0);
+function flash(m,ok){if(ok===undefined)ok=true;const t=document.getElementById("toast");t.textContent=m;t.style.background=ok?"#3b6fa0":"#c0392b";t.style.display="block";setTimeout(()=>t.style.display="none",2500)}
+function save(){var data={vendors,products,drafts,requested,completed,dailyN,memos};try{localStorage.setItem("po-v8",JSON.stringify(data))}catch(e){}
+  clearTimeout(window._autoSyncTimer);window._autoSyncTimer=setTimeout(()=>{syncToSheet({vendors,products,drafts,requested,completed,dailyN,memos})},5000)}
+function load(){try{const d=JSON.parse(localStorage.getItem("po-v8"));if(d){vendors=d.vendors||INIT_VENDORS;products=d.products||INIT_PRODUCTS;drafts=d.drafts||[];requested=d.requested||[];completed=d.completed||[];dailyN=d.dailyN||1;if(d.memos)memos=d.memos;_u=Math.max(1,...[...drafts,...requested,...completed].flatMap(b=>[b.id,...b.items.map(i=>i.id)]))+1}}catch(e){}}
+function updateSyncStatus(msg){var el=document.getElementById("sync-bar");if(el)el.textContent=msg}
+var _syncing=false;
+function mergeById(local,remote){var map={};(remote||[]).forEach(b=>{map[b.id]=b});(local||[]).forEach(b=>{map[b.id]=b});return Object.values(map)}
+function manualSync(){syncToSheet({vendors,products,drafts,requested,completed,dailyN,memos})}
+function syncToSheet(localData){if(_syncing)return;_syncing=true;updateSyncStatus("동기화 중...");
+  fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(localData),redirect:"follow"})
+  .then(function(r){return r.text()})
+  .then(function(txt){_syncing=false;
+    try{var r=JSON.parse(txt);
+      if(r.success){updateSyncStatus("\u2713 동기화 완료 ("+new Date().toLocaleTimeString("ko-KR")+")")}
+      else if(r.error){updateSyncStatus("\u26A0 "+r.error)}
+      else{updateSyncStatus("\u2713 저장됨 ("+new Date().toLocaleTimeString("ko-KR")+")")}
+    }catch(e){updateSyncStatus("\u2713 저장됨 ("+new Date().toLocaleTimeString("ko-KR")+")")}
+  }).catch(function(e){_syncing=false;updateSyncStatus("\u26A0 "+e.message);setTimeout(function(){syncToSheet(localData)},5000)})}
+function loadFromSheet(){updateSyncStatus("불러오는 중...");
+  fetch(API_URL).then(function(r){return r.text()}).then(function(txt){try{var d=JSON.parse(txt);if(!d)return;
+    if(d.vendors&&d.vendors.length>0)vendors=d.vendors;
+    if(d.products&&d.products.length>0)products=d.products;
+    if(d.requested)requested=d.requested;
+    if(d.completed)completed=d.completed;
+    if(d.dailyN)dailyN=d.dailyN;
+    if(d.memos)memos=d.memos;
+    save();render();renderMemos();flash("\u2713 구글시트에서 불러왔습니다.");
+    updateSyncStatus("\u2713 불러오기 완료 ("+new Date().toLocaleTimeString("ko-KR")+")");
+  }catch(e){flash("파싱 오류: "+e.message,false);updateSyncStatus("\u26A0 "+e.message)}}).catch(function(e){flash("연결 실패: "+e.message,false);updateSyncStatus("\u26A0 "+e.message)})}
+function getCurrentList(){return tab==="작성중"?drafts:tab==="출고요청"?requested:completed}
+function getFiltered(){const f=document.getElementById("sf-from").value,t=document.getElementById("sf-to").value,v=document.getElementById("sf-vendor").value.toLowerCase();var list=getCurrentList();if(tab==="출고요청"||tab==="처리완료")list=[...list].reverse();return list.filter(b=>{if(b.date&&f&&b.date.replace(/\./g,"-")<f)return false;if(b.date&&t&&b.date.replace(/\./g,"-")>t)return false;if(v&&!(b.vendor?.name||"").toLowerCase().includes(v))return false;return true})}
+function setPreset(n){document.getElementById("sf-from").value=daysAgo(n);document.getElementById("sf-to").value=daysAgo(0);document.querySelectorAll(".pre").forEach(b=>b.classList.remove("on"));event.target.classList.add("on");render()}
+function resetSearch(){document.getElementById("sf-from").value=daysAgo(7);document.getElementById("sf-to").value=daysAgo(0);document.getElementById("sf-vendor").value="";document.querySelectorAll(".pre").forEach(b=>b.classList.remove("on"));document.getElementById("pre7").classList.add("on");render()}
+function switchTab(t){tab=t;render()}
+function findB(id){return[...drafts,...requested,...completed].find(b=>b.id===id)}
+function setF(id,f,v){const b=findB(id);if(b)b[f]=v;save()}
+function setIF(bid,iid,f,v){const b=findB(bid);if(!b)return;const it=b.items.find(i=>i.id===iid);if(it)it[f]=v;save()}
+function addItem(bid){const b=findB(bid);if(b){b.items.push(mkItem());save();render();setTimeout(()=>{var ins=document.querySelectorAll("input[placeholder='제품명']");if(ins.length>0)ins[ins.length-1].focus()},100)}}
+function rmItem(bid,iid){const b=findB(bid);if(!b||b.items.length<=1)return;b.items=b.items.filter(i=>i.id!==iid);save();render()}
+function addBlock(){drafts.push(mkBlock());save();render();setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}),80)}
+function rmBlock(bid){if(drafts.length<=1)return;drafts=drafts.filter(b=>b.id!==bid);save();render()}
+function saveToReq(bid){const b=drafts.find(x=>x.id===bid);if(!b)return;if(!b.vendor){flash("거래처를 선택해주세요.",false);return}if(b.items.every(i=>!i.name)){flash("제품명을 입력해주세요.",false);return}
+  requested.push({...JSON.parse(JSON.stringify(b)),status:"출고요청",savedAt:ds()+" "+ts(),checked:false,date:ds(),time:ts()});
+  if(drafts.length<=1)drafts=[mkBlock()];else drafts=drafts.filter(x=>x.id!==bid);tab="출고요청";flash("\u2713 출고요청으로 저장");save();render();syncToSheet({vendors,products,drafts,requested,completed,dailyN,memos})}
+function batchSaveToReq(){const chk=drafts.filter(b=>b.checked);if(!chk.length){flash("발주서를 선택해주세요.",false);return}
+  const valid=chk.filter(b=>b.vendor&&b.items.some(it=>it.name));if(!valid.length){flash("거래처와 제품명이 입력된 발주서가 없습니다.",false);return}
+  valid.forEach(b=>{requested.push({...JSON.parse(JSON.stringify(b)),status:"출고요청",savedAt:ds()+" "+ts(),checked:false,date:ds(),time:ts()})});
+  const ids=new Set(valid.map(b=>b.id));drafts=drafts.filter(b=>!ids.has(b.id));if(!drafts.length)drafts=[mkBlock()];
+  flash("\u2713 "+valid.length+"건 일괄 출고요청");tab="출고요청";save();render();syncToSheet({vendors,products,drafts,requested,completed,dailyN,memos})}
+function markDone(bid){const b=requested.find(x=>x.id===bid);if(!b)return;completed.push({...JSON.parse(JSON.stringify(b)),status:"처리완료",doneAt:ds()+" "+ts()});requested=requested.filter(x=>x.id!==bid);flash("\u2713 처리완료");save();render();syncToSheet({vendors,products,drafts,requested,completed,dailyN,memos})}
+function restoreBlock(bid){const list=tab==="출고요청"?requested:completed;const b=list.find(x=>x.id===bid);if(!b)return;if(tab==="출고요청")requested=requested.filter(x=>x.id!==bid);else completed=completed.filter(x=>x.id!==bid);drafts.push({...JSON.parse(JSON.stringify(b)),status:"작성중"});tab="작성중";flash("\u2713 복원 완료");save();render();syncToSheet({vendors,products,drafts,requested,completed,dailyN,memos})}
+function toggleChk(bid){const list=tab==="작성중"?drafts:requested;const b=list.find(x=>x.id===bid);if(b)b.checked=!b.checked;save();render()}
+function toggleAll(){const fil=getFiltered();const all=fil.every(b=>b.checked);const list=tab==="작성중"?drafts:requested;list.forEach(b=>b.checked=!all);save();render()}
+var _ddIdx=-1,_ddItems=[];
+function vendorSearch(bid,q){const dd=document.getElementById("dd-"+bid);_ddIdx=-1;if(!q){dd.style.display="none";return}
+  const fv=vendors.filter(v=>v.name.includes(q)||v.contact.includes(q)||v.code.includes(q));_ddItems=fv;
+  if(!fv.length){dd.innerHTML='<div class="dd-e">결과 없음</div>';dd.style.display="block";return}
+  dd.innerHTML=fv.map((v,i)=>'<div class="dd-i" id="ddi-'+bid+'-'+i+'" onclick="pickVendor('+bid+',\''+v.code+'\')" onmouseenter="hlDD('+bid+','+i+')"><b>'+esc(v.name)+'</b><span class="dd-s">'+v.contact+'\u00b7'+v.phone+' <span style="color:#3b7dba">['+(v.sales||"")+']</span></span></div>').join("");dd.style.display="block"}
+function hlDD(bid,idx){_ddIdx=idx;document.querySelectorAll("#dd-"+bid+" .dd-i").forEach((el,i)=>el.style.background=i===idx?"#e8f0f8":"#fff")}
+function handleVK(e,bid){const dd=document.getElementById("dd-"+bid);if(!dd||dd.style.display==="none")return;if(e.key==="ArrowDown"){e.preventDefault();_ddIdx=Math.min(_ddIdx+1,_ddItems.length-1);hlDD(bid,_ddIdx);var el=document.getElementById("ddi-"+bid+"-"+_ddIdx);if(el)el.scrollIntoView({block:"nearest"})}else if(e.key==="ArrowUp"){e.preventDefault();_ddIdx=Math.max(_ddIdx-1,0);hlDD(bid,_ddIdx)}else if(e.key==="Enter"&&_ddIdx>=0){e.preventDefault();pickVendor(bid,_ddItems[_ddIdx].code)}else if(e.key==="Escape")dd.style.display="none"}
+function pickVendor(bid,code){const v=vendors.find(x=>x.code===code);const b=findB(bid);if(!b||!v)return;b.vendor=v;b.salesPerson=v.sales||"";save();render()}
+document.addEventListener("click",e=>{if(!e.target.classList.contains("inp"))document.querySelectorAll("[id^=dd-]").forEach(d=>d.style.display="none")});
+function findProductCode(name){if(!name)return"";var nl=name.toLowerCase().replace(/[\s\-_()]/g,"");var best=null,bs=0;products.forEach(p=>{var pn=p.name.toLowerCase().replace(/[\s\-_()]/g,"");var sc=0;if(pn===nl)sc=100;else if(pn.includes(nl))sc=80;else if(nl.includes(pn))sc=70;else{var ws=nl.split(/[\s\-_]/);var m=0;ws.forEach(w=>{if(w.length>2&&pn.includes(w))m++});if(ws.length>0)sc=Math.round((m/ws.length)*60)}if(sc>bs){bs=sc;best=p}});return best&&bs>=30?best.code:""}
+function autoFillVC(bid,iid,name){if(!name||name.length<3)return;var code=findProductCode(name);if(code){setIF(bid,iid,"vc",code);render()}}
+const dlXlsx=(list)=>{
+  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Sheet1</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><style>\n';
+  h+='td,th{font-family:"맑은 고딕",sans-serif;font-size:9pt;padding:3px 6px;vertical-align:middle;mso-number-format:"\\@"}\n';
+  h+='.title{font-size:14pt;font-weight:bold;text-align:center;background:#2c5f8a;color:#fff;padding:8px;border:2px solid #1a3a5c}\n';
+  h+='.lbl{background:#dce8f3;font-weight:bold;font-size:8pt;color:#2c5f8a;text-align:center;border:1px solid #b8d0e8}\n';
+  h+='.lbl-p{background:#2c5f8a;color:#fff;font-weight:bold;font-size:8pt;text-align:center;border:1px solid #1a3a5c}\n';
+  h+='.lbl-v{background:#1a1a1a;color:#f0a050;font-weight:bold;font-size:9pt;text-align:center;border:2px solid #000}\n';
+  h+='.th{background:#3b7dba;color:#fff;font-weight:bold;font-size:8pt;text-align:center;border:1px solid #2c5f8a}\n';
+  h+='.ev td{background:#f8fbff;border:1px solid #e4ecf4}.od td{background:#f0f6fc;border:1px solid #e4ecf4}\n';
+  h+='.td{font-size:8pt;border:1px solid #e4ecf4}\n';
+  h+='.tc{text-align:center}.tr{text-align:right}\n';
+  h+='.tot-l{background:#1a1a1a;color:#f0a050;font-weight:bold;font-size:8pt;text-align:center;border:2px solid #000}\n';
+  h+='.tot-v{background:#1a1a1a;color:#f0a050;font-weight:bold;font-size:10pt;text-align:right;border:2px solid #000}\n';
+  h+='.msg-l{background:#dce8f3;font-weight:bold;font-size:8pt;color:#2c5f8a;text-align:center;border:1px solid #b8d0e8}\n';
+  h+='.msg-v{font-size:8pt;border:1px solid #e4ecf4;background:#fff}\n';
+  h+='.ds-h{background:#c0392b;color:#fff;font-weight:bold;font-size:8pt;border:1px solid #8b0000}\n';
+  h+='.ds-l{color:#c0392b;font-weight:bold;font-size:8pt;border:1px solid #e4ecf4}\n';
+  h+='.amt{font-weight:bold;color:#2c5f8a;text-align:right;font-size:9pt;border:1px solid #e4ecf4}\n';
+  h+='.memo-h{background:#f0f4f8;font-size:8pt;color:#2c5f8a;font-weight:bold;border:1px solid #d0dfee}\n';
+  h+='.gap{border:none;background:none;font-size:2pt}\n';
+  h+='.blk-top td{border-top:3px solid #000}\n';
+  h+='.blk-bot td{border-bottom:3px solid #000}\n';
+  h+='.vc{mso-number-format:"\\@";text-align:center;font-size:8pt;border:1px solid #e4ecf4}\n';
+  h+='</style></head><body><table>';
+  h+='<tr><td colspan="9" class="title">\uCD9C \uACE0 \uBC1C \uC8FC \uC11C</td></tr>';
+  list.forEach(function(b,bi){
+    var v=b.vendor||{};var total=tot(b);
+    h+='<tr class="gap"><td colspan="9" class="gap">&nbsp;</td></tr>';
+    h+='<tr class="blk-top"><td class="lbl-p">\uBC1C\uC8FC\uC77C</td><td colspan="2" class="td">'+(b.date||"")+" "+(b.time||"")+'</td><td class="lbl">\uC9C1\uBC1C\uC1A1\uC5EC\uBD80</td><td class="td">'+(b.direct?"\uC9C1\uBC1C\uC1A1":"\uAC70\uB798\uCC98 \uBC30\uC1A1")+'</td><td class="lbl">\uB9E4\uCD9C\uB2F4\uB2F9\uC790</td><td class="td">'+(b.salesPerson||"")+'</td><td colspan="2" class="td"></td></tr>';
+    h+='<tr><td class="lbl-v">'+esc(v.name||"")+'</td><td colspan="3" class="td">'+esc(v.address||"")+'</td><td class="lbl">\uB2F4\uB2F9\uC790</td><td class="td">'+esc(v.contact||"")+'</td><td class="lbl">\uC5F0\uB77D\uCC98</td><td colspan="2" class="td">'+esc(v.phone||"")+'</td></tr>';
+    h+='<tr><td class="lbl">\uACB0\uC81C\uC720\uD615</td><td colspan="2" class="td">'+(b.pay||"")+'</td><td class="lbl">\uBC30\uC1A1\uBC29\uBC95</td><td colspan="2" class="td">'+(b.ship||"")+'</td><td colspan="3" class="td"></td></tr>';
+    h+='<tr><td class="th">No</td><td class="th">\uAD6C\uBD84</td><td class="th" style="min-width:140px">\uC81C\uD488\uBA85</td><td class="th">\uBCA4\uB354\uCF54\uB4DC</td><td class="th">\uC218\uB7C9</td><td class="th">\uB2E8\uAC00(VAT\uD3EC\uD568)</td><td class="th">\uAE08\uC561</td><td class="th" style="min-width:100px">\uBE44\uACE0(SW\uCF54\uB4DC)</td><td class="th"></td></tr>';
+    b.items.forEach(function(it,i){if(!it.name&&!it.price)return;var a=it.qty*it.price;
+      h+='<tr class="'+(i%2===0?"ev":"od")+'"><td class="td tc">'+(i+1)+'</td><td class="td tc">'+esc(it.cat)+'</td><td class="td">'+esc(it.name)+'</td><td class="vc">'+esc(it.vc||"")+'</td><td class="td tc">'+(it.qty||0)+'</td><td class="td tr">'+fmt(it.price)+'</td><td class="amt">'+fmt(a)+'</td><td class="td">'+esc((it.sw?it.sw+" ":"")+(it.note||""))+'</td><td class="td"></td></tr>';
+    });
+    var lastCls=b.memo||b.direct?"":"blk-bot";
+    h+='<tr class="'+lastCls+'"><td colspan="3" class="tot-l">\uD569\uACC4\uAE08\uC561</td><td colspan="2" class="tot-v">\u20A9'+fmt(total)+'</td><td class="msg-l">\uC804\uB2EC\uC0AC\uD56D</td><td colspan="3" class="msg-v">'+esc(b.msg||"")+'</td></tr>';
+    if(b.direct)h+='<tr'+(b.memo?"":' class="blk-bot"')+'><td class="ds-h">\uC9C1\uBC1C\uC1A1</td><td class="ds-l">\uC218\uCDE8\uC778</td><td class="td">'+esc(b.ds_to||"")+'</td><td class="ds-l">\uC8FC\uC18C</td><td colspan="3" class="td">'+esc(b.ds_addr||"")+'</td><td class="ds-l">\uC5F0\uB77D\uCC98</td><td class="td">'+esc(b.ds_tel||"")+'</td></tr>';
+    if(b.memo)h+='<tr class="blk-bot"><td class="memo-h">\uBA54\uBAA8</td><td colspan="8" class="td">'+esc(b.memo)+'</td></tr>';
+  });
+  h+='</table></body></html>';
+  var blob=new Blob(["\uFEFF"+h],{type:"application/vnd.ms-excel;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="\uCD9C\uACE0\uBC1C\uC8FC\uC11C_"+ds().replace(/\./g,"")+".xls";a.click()};
+function dlBulkUpload(list){
+  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Sheet1</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><style>\n';
+  h+='td,th{font-family:"맑은 고딕",sans-serif;font-size:9pt;border:1px solid #c8d8e8;padding:4px 8px;mso-number-format:"\\@"}\n';
+  h+='.hdr{background:#dce8f3;font-weight:bold;color:#2c5f8a;text-align:center;font-size:9pt;border:1px solid #b8d0e8}\n';
+  h+='</style></head><body><table>';
+  h+='<tr><td class="hdr">PRDT_MODEL_NM</td><td class="hdr">SALE_QTY</td><td class="hdr">SALE_PRICE</td><td class="hdr">NOTES</td></tr>';
+  h+='<tr><td class="hdr">\uBCA4\uB354\uCF54\uB4DC</td><td class="hdr">\uC218\uB7C9</td><td class="hdr">\uB2E8\uAC00</td><td class="hdr">\uD488\uBAA9\uBE44\uACE0</td></tr>';
+  list.forEach(function(b){b.items.forEach(function(it){
+    if(!it.name&&!it.price)return;
+    var code=it.vc||findProductCode(it.name)||"";
+    var note=(it.sw?it.sw+" ":"")+(it.note||"");
+    h+='<tr><td style="mso-number-format:\'\\@\'">'+esc(code)+'</td><td style="text-align:center;mso-number-format:&#39;0&#39;">'+(it.qty||0)+'</td><td style="text-align:right;mso-number-format:&#39;#,##0&#39;">'+(it.price||0)+'</td><td>'+esc(note)+'</td></tr>';
+  })});
+  h+='</table></body></html>';
+  var blob=new Blob(["\uFEFF"+h],{type:"application/vnd.ms-excel;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="\uC5C5\uB85C\uB4DC_\uB300\uB7C9\uBC1C\uC8FC_"+ds().replace(/\./g,"")+".xls";a.click();
+  flash("\u2713 \uB300\uB7C9\uBC1C\uC8FC \uC5C5\uB85C\uB4DC \uC591\uC2DD \uB2E4\uC6B4\uB85C\uB4DC \uC644\uB8CC")}
+const getXlsxBlob=(list)=>{
+  var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><style>\n';
+  h+='td,th{font-family:"맑은 고딕",sans-serif;font-size:9pt;padding:3px 6px;vertical-align:middle;mso-number-format:"\\@"}\n';
+  h+='.title{font-size:14pt;font-weight:bold;text-align:center;background:#2c5f8a;color:#fff;padding:8px;border:2px solid #1a3a5c}\n';
+  h+='.lbl{background:#dce8f3;font-weight:bold;font-size:8pt;color:#2c5f8a;text-align:center;border:1px solid #b8d0e8}\n';
+  h+='.lbl-p{background:#2c5f8a;color:#fff;font-weight:bold;font-size:8pt;text-align:center;border:1px solid #1a3a5c}\n';
+  h+='.lbl-v{background:#1a1a1a;color:#f0a050;font-weight:bold;font-size:9pt;text-align:center;border:2px solid #000}\n';
+  h+='.th{background:#3b7dba;color:#fff;font-weight:bold;font-size:8pt;text-align:center;border:1px solid #2c5f8a}\n';
+  h+='.ev td{background:#f8fbff;border:1px solid #e4ecf4}.od td{background:#f0f6fc;border:1px solid #e4ecf4}\n';
+  h+='.td{font-size:8pt;border:1px solid #e4ecf4}\n';
+  h+='.tc{text-align:center}.tr{text-align:right}\n';
+  h+='.tot-l{background:#1a1a1a;color:#f0a050;font-weight:bold;font-size:8pt;text-align:center;border:2px solid #000}\n';
+  h+='.tot-v{background:#1a1a1a;color:#f0a050;font-weight:bold;font-size:10pt;text-align:right;border:2px solid #000}\n';
+  h+='.msg-l{background:#dce8f3;font-weight:bold;font-size:8pt;color:#2c5f8a;text-align:center;border:1px solid #b8d0e8}\n';
+  h+='.msg-v{font-size:8pt;border:1px solid #e4ecf4;background:#fff}\n';
+  h+='.amt{font-weight:bold;color:#2c5f8a;text-align:right;font-size:9pt;border:1px solid #e4ecf4}\n';
+  h+='.gap{border:none;background:none;font-size:2pt}\n';
+  h+='.blk-top td{border-top:3px solid #000}\n';
+  h+='.blk-bot td{border-bottom:3px solid #000}\n';
+  h+='.vc{mso-number-format:"\\@";text-align:center;font-size:8pt;border:1px solid #e4ecf4}\n';
+  h+='</style></head><body><table>';
+  h+='<tr><td colspan="9" class="title">\uCD9C \uACE0 \uBC1C \uC8FC \uC11C</td></tr>';
+  list.forEach(function(b,bi){
+    var v=b.vendor||{};var total=tot(b);
+    h+='<tr class="gap"><td colspan="9" class="gap">&nbsp;</td></tr>';
+    h+='<tr class="blk-top"><td class="lbl-p">\uBC1C\uC8FC\uC77C</td><td colspan="2" class="td">'+(b.date||"")+" "+(b.time||"")+'</td><td class="lbl">\uC9C1\uBC1C\uC1A1</td><td class="td">'+(b.direct?"\uC9C1\uBC1C\uC1A1":"\uAC70\uB798\uCC98\uBC30\uC1A1")+'</td><td class="lbl">\uB9E4\uCD9C\uB2F4\uB2F9</td><td class="td">'+(b.salesPerson||"")+'</td><td colspan="2" class="td"></td></tr>';
+    h+='<tr><td class="lbl-v">'+esc(v.name||"")+'</td><td colspan="3" class="td">'+esc(v.address||"")+'</td><td class="lbl">\uB2F4\uB2F9\uC790</td><td class="td">'+esc(v.contact||"")+'</td><td class="lbl">\uC5F0\uB77D\uCC98</td><td colspan="2" class="td">'+esc(v.phone||"")+'</td></tr>';
+    h+='<tr><td class="lbl">\uACB0\uC81C\uC720\uD615</td><td colspan="2" class="td">'+(b.pay||"")+'</td><td class="lbl">\uBC30\uC1A1\uBC29\uBC95</td><td colspan="2" class="td">'+(b.ship||"")+'</td><td colspan="3" class="td"></td></tr>';
+    h+='<tr><td class="th">No</td><td class="th">\uAD6C\uBD84</td><td class="th">\uC81C\uD488\uBA85</td><td class="th">\uBCA4\uB354\uCF54\uB4DC</td><td class="th">\uC218\uB7C9</td><td class="th">\uB2E8\uAC00</td><td class="th">\uAE08\uC561</td><td class="th">\uBE44\uACE0(SW\uCF54\uB4DC)</td><td class="th"></td></tr>';
+    b.items.forEach(function(it,i){if(!it.name&&!it.price)return;var a=it.qty*it.price;
+      h+='<tr class="'+(i%2===0?"ev":"od")+'"><td class="td tc">'+(i+1)+'</td><td class="td tc">'+esc(it.cat)+'</td><td class="td">'+esc(it.name)+'</td><td class="vc">'+esc(it.vc||"")+'</td><td class="td tc">'+(it.qty||0)+'</td><td class="td tr">'+fmt(it.price)+'</td><td class="amt">'+fmt(a)+'</td><td class="td">'+esc((it.sw?it.sw+" ":"")+(it.note||""))+'</td><td class="td"></td></tr>';});
+    h+='<tr class="blk-bot"><td colspan="3" class="tot-l">\uD569\uACC4\uAE08\uC561</td><td colspan="2" class="tot-v">\u20A9'+fmt(total)+'</td><td class="msg-l">\uC804\uB2EC\uC0AC\uD56D</td><td colspan="3" class="msg-v">'+esc(b.msg||"")+'</td></tr>';
+  });
+  h+='</table></body></html>';
+  return new Blob(["\uFEFF"+h],{type:"application/vnd.ms-excel;charset=utf-8"})};
+const sendMailWithAttachment=async(blocks,orderNum)=>{
+  var today=ds();var fileName="\uCD9C\uACE0\uBC1C\uC8FC\uC11C_"+today.replace(/\./g,"")+".xls";
+  var subj="[\uC0B0\uC5C5\uC194\uB8E8\uC158\uD300] DJI Enterprise \uC81C\uD488 \uBC1C\uC8FC \uC694\uCCAD\uC758 \uAC74_"+today+"_"+orderNum+"\uCC28";
+  var bodyHtml='<html><body style="font-family:맑은 고딕,sans-serif;font-size:10pt"><p>\uC548\uB155\uD558\uC138\uC694.</p><p>DJI Enterprise \uC81C\uD488\uC758 \uBC1C\uC8FC\uB97C \uCCA8\uBD80\uC640 \uAC19\uC774 \uC694\uCCAD\uB4DC\uB9BD\uB2C8\uB2E4.</p><br><p>\uAC10\uC0AC\uD569\uB2C8\uB2E4.</p></body></html>';
+  var xlsBlob=getXlsxBlob(blocks);var reader=new FileReader();
+  var b64=await new Promise(function(res){reader.onload=function(){res(reader.result.split(",")[1])};reader.readAsDataURL(xlsBlob)});
+  var boundary="----=_Part_"+Date.now();
+  var eml=["From: <khy4952@computer.co.kr>","To: <khy4952@computer.co.kr>",
+    "CC: <shkim@computer.co.kr>, <minsun.kim@computer.co.kr>, <wooyoung.ban@computer.co.kr>",
+    "Subject: =?UTF-8?B?"+btoa(unescape(encodeURIComponent(subj)))+"?=",
+    "MIME-Version: 1.0","Content-Type: multipart/mixed; boundary=\""+boundary+"\"","X-Unsent: 1","",
+    "--"+boundary,"Content-Type: text/html; charset=\"UTF-8\"","Content-Transfer-Encoding: base64","",
+    btoa(unescape(encodeURIComponent(bodyHtml))),"",
+    "--"+boundary,"Content-Type: application/vnd.ms-excel","Content-Transfer-Encoding: base64",
+    "Content-Disposition: attachment; filename=\""+fileName+"\"","",
+    b64,"","--"+boundary+"--"].join("\r\n");
+  var blob=new Blob([eml],{type:"application/octet-stream"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="\uBC1C\uC8FC\uC694\uCCAD_"+today.replace(/\./g,"")+"_"+orderNum+"\uCC28.eml";a.click()};
+
+function openBatchMail(){const chk=requested.filter(b=>b.checked);if(!chk.length){flash("발주서를 선택해주세요.",false);return}
+  mailBlocks=chk;document.getElementById("mail-num").value=dailyN;updateMailSubj();
+  document.getElementById("mail-list").innerHTML=chk.map(b=>'<div>\u2022 '+esc(b.vendor?.name)+' / '+(b.salesPerson||"-")+'</div>').join("");
+  document.getElementById("mail-title").textContent="📧 일괄 메일 발송 ("+chk.length+"건)";document.getElementById("mail-modal").style.display="flex"}
+function closeMail(){document.getElementById("mail-modal").style.display="none"}
+function updateMailSubj(){document.getElementById("mail-subj").textContent="[산업솔루션팀] DJI Enterprise 제품 발주 요청의 건_"+ds()+"_"+document.getElementById("mail-num").value+"차"}
+async function confirmMail(){const n=+document.getElementById("mail-num").value||1;await sendMailWithAttachment(mailBlocks,n);dailyN=n+1;closeMail();flash("\u2713 EML 다운로드 완료");save()}
+function showVendorMgr(){document.getElementById("vm-modal").style.display="flex";renderVM()}
+function closeVM(){document.getElementById("vm-modal").style.display="none"}
+function renderVM(){const q=document.getElementById("vm-search").value;const fv=vendors.filter(v=>v.name.includes(q));
+  document.getElementById("vm-cnt").textContent="("+vendors.length+"건)";
+  document.getElementById("vm-list").innerHTML=fv.map(v=>'<div class="vrow"><div class="vn">'+esc(v.name)+'</div><div class="vif">'+v.contact+'\u00b7'+v.phone+'</div><div class="vs2">'+(v.sales||"-")+'</div><div class="vad">'+esc(v.address)+'</div><button class="vd" onclick="delVendor(\''+v.code+'\')">삭제</button></div>').join("")}
+function addNewVendor(){const name=document.getElementById("nv-name").value;if(!name){flash("거래처명을 입력해주세요.",false);return}
+  vendors.push({code:"CM"+Date.now().toString().slice(-12),name,address:document.getElementById("nv-addr").value,contact:document.getElementById("nv-contact").value,phone:document.getElementById("nv-phone").value,sales:document.getElementById("nv-sales").value});
+  document.getElementById("nv-name").value="";document.getElementById("nv-addr").value="";document.getElementById("nv-contact").value="";document.getElementById("nv-phone").value="";document.getElementById("nv-sales").value="";flash("\u2713 거래처 등록");save();renderVM()}
+function delVendor(code){vendors=vendors.filter(v=>v.code!==code);save();renderVM()}
+function showPM(){document.getElementById("pm-modal").style.display="flex";renderPM()}
+function closePM(){document.getElementById("pm-modal").style.display="none"}
+function renderPM(){var q=document.getElementById("pm-search").value.toLowerCase();var fp=products.filter(p=>p.name.toLowerCase().includes(q)||p.code.includes(q));
+  document.getElementById("pm-cnt").textContent="("+products.length+"건)";var html="";
+  for(var i=0;i<fp.length;i++){var p=fp[i];html+='<div class="vrow" style="padding:5px 10px"><div style="color:#888;font-size:9px;min-width:28px">'+(i+1)+'</div><div class="vn" style="min-width:280px;font-size:10px">'+esc(p.name)+'</div><div style="min-width:110px;color:#2c5f8a;font-weight:700;font-size:10px">'+p.code+'</div><button class="vd" onclick="delProduct(\''+p.code+'\')">삭제</button></div>'}
+  document.getElementById("pm-list").innerHTML=html||'<div style="padding:20px;text-align:center;color:#aaa">검색 결과 없음</div>'}
+function addNewProduct(){var name=document.getElementById("np-name").value,code=document.getElementById("np-code").value;if(!name||!code){flash("상품명과 벤더코드를 입력해주세요.",false);return}
+  products.push({name,code});document.getElementById("np-name").value="";document.getElementById("np-code").value="";flash("\u2713 상품 등록");save();renderPM()}
+function delProduct(code){products=products.filter(p=>p.code!==code);save();renderPM()}
+function loadMemos(){try{var m=localStorage.getItem("po-memos");if(m)memos=JSON.parse(m)}catch(e){}}
+function saveMemos(){try{localStorage.setItem("po-memos",JSON.stringify(memos))}catch(e){}}
+function toggleMemo(){var p=document.getElementById("memo-panel"),b=document.getElementById("memo-btn");if(p.classList.contains("hidden")){p.classList.remove("hidden");b.classList.add("shifted")}else{p.classList.add("hidden");b.classList.remove("shifted")}}
+function addMemo(){var now=new Date();var d=now.getFullYear()+"."+pad(now.getMonth()+1)+"."+pad(now.getDate())+" "+pad(now.getHours())+":"+pad(now.getMinutes());
+  memos.push({id:Date.now(),date:d,text:"",color:0,starred:false});saveMemos();save();renderMemos();
+  setTimeout(()=>{var list=document.getElementById("memo-list");if(list)list.scrollTop=list.scrollHeight;var tas=document.querySelectorAll(".memo-text");if(tas.length>0)tas[tas.length-1].focus()},100)}
+function updateMemo(id,text){var m=memos.find(x=>x.id===id);if(m)m.text=text;saveMemos();save()}
+function setMemoColor(id,ci){var m=memos.find(x=>x.id===id);if(m)m.color=ci;saveMemos();save();renderMemos()}
+function toggleStar(id){var m=memos.find(x=>x.id===id);if(m)m.starred=!m.starred;saveMemos();save();renderMemos()}
+function deleteMemo(id){memos=memos.filter(x=>x.id!==id);saveMemos();save();renderMemos()}
+function renderMemos(){var el=document.getElementById("memo-list");if(!el)return;
+  var q=(document.getElementById("memo-search")||{}).value||"";q=q.toLowerCase();
+  var filtered=memos;if(q)filtered=memos.filter(m=>(m.text||"").toLowerCase().includes(q)||(m.date||"").includes(q));
+  var starred=filtered.filter(m=>m.starred);var normal=filtered.filter(m=>!m.starred);var sorted=starred.concat(normal);
+  if(!sorted.length){el.innerHTML='<div style="padding:20px;text-align:center;color:#aaa;font-size:10px">'+(q?"검색 결과 없음":"메모가 없습니다")+'</div>';return}
+  var html="";for(var i=0;i<sorted.length;i++){var m=sorted[i];var cls="memo-item";var ci=m.color||0;
+    if(ci===1)cls+=" red";if(ci===2)cls+=" blue";if(m.starred)cls+=" memo-starred";
+    var txt=(m.text||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    html+='<div class="'+cls+'" style="position:relative"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><div class="memo-date">'+m.date+'</div><div style="display:flex;gap:2px;align-items:center">';
+    html+='<button class="memo-star" onclick="toggleStar('+m.id+')">'+(m.starred?"\u2B50":"\u2606")+'</button>';
+    html+='<button class="memo-color'+(ci===0?" active":"")+'" style="background:#1e1e1e" onclick="setMemoColor('+m.id+',0)"></button>';
+    html+='<button class="memo-color'+(ci===1?" active":"")+'" style="background:#c0392b" onclick="setMemoColor('+m.id+',1)"></button>';
+    html+='<button class="memo-color'+(ci===2?" active":"")+'" style="background:#2c5f8a" onclick="setMemoColor('+m.id+',2)"></button>';
+    html+='<button class="memo-del" onclick="deleteMemo('+m.id+')">\u00D7</button></div></div>';
+    html+='<textarea class="memo-text" oninput="updateMemo('+m.id+',this.value)">'+txt+'</textarea></div>'}el.innerHTML=html}
+function opts(arr,val){return'<option value="">선택</option>'+arr.map(a=>'<option'+(a===val?" selected":"")+'>'+a+'</option>').join("")}
+function orderLabel(b){if(!b||tab!=="출고요청")return"";var col=b.orderConfirmed?"#27ae60":"#c0392b";var txt=b.orderConfirmed?"오더완료":"오더미확인";
+  return '<label style="display:flex;align-items:center;gap:3px;font-size:9px;color:'+col+';font-weight:600;margin-left:8px"><input type=checkbox '+(b.orderConfirmed?"checked":"")+" onchange=\"setF("+b.id+",'orderConfirmed',this.checked);render()\" style=\"accent-color:#27ae60\">"+txt+"</label>"}
+function renderBlock(b,idx){
+const ed=tab==="작성중";const isReq=tab==="출고요청";const showChk=ed||isReq;const canMemo=isReq||tab==="처리완료";const v=b.vendor;const t=tot(b);
+var ek=' onkeydown="if(event.key===\'Enter\'){event.preventDefault();addItem('+b.id+')}"';
+let rows="";b.items.forEach((it,i)=>{const a=it.qty*it.price;
+  rows+='<tr class="'+(i%2===0?"ev":"od")+'"><td class="tc">'+(i+1)+'</td>';
+  rows+='<td>'+(ed?'<select class="ts" onchange="setIF('+b.id+','+it.id+',\'cat\',this.value)"><option value="">-</option>'+CAT.map(c=>'<option'+(c===it.cat?" selected":"")+'>'+c+'</option>').join("")+'</select>':esc(it.cat))+'</td>';
+  rows+='<td>'+(ed?'<input class="ti" value="'+esc(it.name)+'" placeholder="제품명" oninput="setIF('+b.id+','+it.id+',\'name\',this.value);autoFillVC('+b.id+','+it.id+',this.value)"'+ek+'>':esc(it.name))+'</td>';
+  rows+='<td>'+(ed?'<input class="ti" value="'+esc(it.vc||"")+'" placeholder="자동" oninput="setIF('+b.id+','+it.id+',\'vc\',this.value)" style="font-size:9px;color:#2c5f8a"'+ek+'>':(it.vc||""))+'</td>';
+  rows+='<td class="tc">'+(ed?'<input class="ti tc" type="number" min="0" value="'+it.qty+'" onchange="setIF('+b.id+','+it.id+',\'qty\',Math.max(0,+this.value||0));render()"'+ek+'>':it.qty)+'</td>';
+  rows+='<td class="tr">'+(ed?'<input class="ti tr" type="number" value="'+it.price+'" onchange="setIF('+b.id+','+it.id+',\'price\',+this.value||0);render()"'+ek+'>':fmt(it.price))+'</td>';
+  rows+='<td class="tr amt">'+(a?fmt(a):"")+'</td>';
+  rows+='<td>'+(ed?'<input class="ti" value="'+esc(it.note||it.sw||'')+'" placeholder="비고/SW코드" oninput="setIF('+b.id+','+it.id+',\'note\',this.value)"'+ek+'>':esc((it.sw?'['+it.sw+'] ':'')+( it.note||'')))+'</td>';
+  rows+=(ed?'<td class="tc">'+(b.items.length>1?'<button class="xb" onclick="rmItem('+b.id+','+it.id+')">\u00D7</button>':'')+'</td>':'');
+  rows+='</tr>'});
+let dsH="";if(b.direct){dsH='<div class="ds"><div class="ds-t">직발송 정보</div><div class="ds-r"><span class="ds-l">수취인</span>'+(ed?'<input class="ds-i" value="'+esc(b.ds_to)+'" oninput="setF('+b.id+',\'ds_to\',this.value)">':'<span class="ds-v">'+esc(b.ds_to)+'</span>')+'<span class="ds-l">연락처</span>'+(ed?'<input class="ds-i" value="'+esc(b.ds_tel)+'" oninput="setF('+b.id+',\'ds_tel\',this.value)">':'<span class="ds-v">'+esc(b.ds_tel)+'</span>')+'</div><div class="ds-r"><span class="ds-l">주소</span>'+(ed?'<input class="ds-i w3" value="'+esc(b.ds_addr)+'" oninput="setF('+b.id+',\'ds_addr\',this.value)">':'<span class="ds-v">'+esc(b.ds_addr)+'</span>')+'</div></div>'}
+let memoH="";if(canMemo){memoH='<div class="memo-area"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><div class="memo-label" style="margin-bottom:0">\uD83D\uDCDD 처리 메모</div><button class="act dl" style="font-size:9px;padding:3px 8px" onclick="dlBulkUpload([findB('+b.id+')])">⬇ 대량발주 업로드</button></div><textarea class="memo-input" rows="2" placeholder="발주 처리상황을 간략히 메모하세요..." oninput="setF('+b.id+',\'memo\',this.value)">'+esc(b.memo||"")+'</textarea></div>'}
+let acts="";
+if(ed)acts='<button class="act save" onclick="saveToReq('+b.id+')">💾 저장 (출고요청)</button><button class="act dl" onclick="dlXlsx([findB('+b.id+')])">⬇ 엑셀</button><button class="act del" onclick="rmBlock('+b.id+')">삭제</button>';
+if(isReq)acts='<button class="act done" onclick="markDone('+b.id+')">✓ 처리완료</button><button class="act dl" onclick="dlXlsx([findB('+b.id+')])">⬇ 엑셀</button><button class="act rst" onclick="restoreBlock('+b.id+')">↩ 작성중</button>';
+if(tab==="처리완료")acts='<button class="act dl" onclick="dlXlsx([findB('+b.id+')])">⬇ 엑셀</button><button class="act rst" onclick="restoreBlock('+b.id+')">↩ 복원</button>';
+return '<div class="blk'+(showChk&&b.checked?" blk-ck":"")+'"><div class="blk-h">'+(showChk?'<input type=checkbox '+(b.checked?"checked":"")+" onchange=\"toggleChk("+b.id+")\" style=\"width:14px;height:14px;cursor:pointer;accent-color:#3b7dba\">":"")+'<span class="blk-n">#'+(idx+1)+' '+esc(v?.name||"미선택")+'</span><span class="blk-st '+(b.status==="작성중"?"st-d":b.status==="출고요청"?"st-r":"st-c")+'">'+b.status+'</span>'+(b.savedAt?'<span class="blk-tm">저장: '+b.savedAt+'</span>':"")+(b.doneAt?'<span class="blk-tm">완료: '+b.doneAt+'</span>':"")+orderLabel(b)+'</div>'
++'<div class="r"><div class="lbl primary">발주일</div><div class="val">'+(ed?'<span style="color:#aaa;font-size:9px">저장 시 자동입력</span>':(b.date?b.date+" "+b.time:"-"))+'</div><div class="lbl">직발송 여부</div><div class="val">'+(ed?'<select class="ss" onchange="setF('+b.id+',\'direct\',this.value===\'직발송\');render()"><option'+(b.direct?"":" selected")+'>거래처 배송</option><option'+(b.direct?" selected":"")+'>직발송</option></select>':(b.direct?"직발송":"거래처 배송"))+'</div><div class="lbl">매출담당자</div><div class="val">'+(ed?'<select class="ss" onchange="setF('+b.id+',\'salesPerson\',this.value)"><option value="">선택</option>'+SALES_LIST.map(s=>'<option'+(s===b.salesPerson?" selected":"")+'>'+s+'</option>').join("")+'</select>':(b.salesPerson||"-"))+'</div></div>'
++'<div class="r"><div class="lbl vlbl">'+esc(v?.name||"거래처")+'</div><div class="val wide" style="position:relative">'+(ed?'<input class="inp" placeholder="거래처 검색..." value="'+esc(v?.name||"")+'" oninput="vendorSearch('+b.id+',this.value)" onfocus="vendorSearch('+b.id+',this.value)" onkeydown="handleVK(event,'+b.id+')"><div id="dd-'+b.id+'" style="display:none" class="dd"></div>':'<span style="font-size:10px">'+esc(v?.address||"")+'</span>')+'</div><div class="lbl">담당자</div><div class="val sm">'+esc(v?.contact||"-")+'</div><div class="lbl">연락처</div><div class="val sm">'+esc(v?.phone||"-")+'</div></div>'
++(v&&ed?'<div class="addr-r"><span class="addr-c">'+v.code+'</span><span>'+esc(v.address)+'</span></div>':'')
++'<div class="r"><div class="lbl">결제유형</div><div class="val">'+(ed?'<select class="ss" onchange="setF('+b.id+',\'pay\',this.value)">'+opts(PAY,b.pay)+'</select>':esc(b.pay))+'</div><div class="lbl">배송방법</div><div class="val">'+(ed?'<select class="ss" onchange="setF('+b.id+',\'ship\',this.value)">'+opts(SHIP,b.ship)+'</select>':esc(b.ship))+'</div>'+(ed?'<button class="add-r" onclick="addItem('+b.id+')">+ 행추가</button>':'')+'</div>'
++'<table class="tb"><thead><tr><th style="width:28px">No</th><th style="width:50px">구분</th><th style="min-width:210px">제품명</th><th style="width:110px">벤더코드</th><th style="width:36px">수량</th><th style="width:82px">단가(VAT포함)</th><th style="width:72px">금액</th><th style="min-width:160px">비고(SW코드)</th>'+(ed?'<th style="width:24px"></th>':'')+'</tr></thead><tbody>'+rows+'</tbody></table>'
++'<div class="tot-r"><div class="tot-l">합계금액</div><div class="tot-v">\u20A9'+(fmt(t)||"0")+'</div><div class="msg-l">전달사항</div>'+(ed?'<input class="msg-i" value="'+esc(b.msg)+'" placeholder="전달사항 입력" oninput="setF('+b.id+',\'msg\',this.value)" style="min-width:0">':'<span class="msg-i ro">'+esc(b.msg)+'</span>')+'</div>'
++dsH+memoH+'<div class="blk-act">'+acts+'</div></div>'}
+function render(){document.getElementById("hdr-date").textContent=ds();
+const tabs=[{k:"작성중",i:"\u270F\uFE0F",l:drafts},{k:"출고요청",i:"📦",l:requested},{k:"처리완료",i:"\u2705",l:completed}];
+document.getElementById("tabs-area").innerHTML=tabs.map(t=>'<button class="stab'+(tab===t.k?" on":"")+'" onclick="switchTab(\''+t.k+'\')">'+t.i+' '+t.k+' <span class="tc2">'+t.l.length+'</span></button>').join("");
+if(tab==="작성중"&&drafts.length===0){drafts=[mkBlock()]}
+const filtered=getFiltered();document.getElementById("search-cnt").textContent="검색결과 "+filtered.length+"건";
+let batchH="";
+if(tab==="작성중"&&drafts.length>0){const chkD=drafts.filter(b=>b.checked).length;const allD=filtered.length>0&&filtered.every(b=>b.checked);
+  batchH='<div class="batch"><label class="bchk"><input type=checkbox '+(allD?"checked":"")+" onchange=\"toggleAll()\">전체선택</label><span class=\"bcnt\">"+chkD+"건 선택</span><button class=\"breq\" onclick=\"batchSaveToReq()\">📦 선택 일괄 출고요청</button><button class=\"bxl\" onclick=\"var c=drafts.filter(b=>b.checked);if(!c.length){flash('선택해주세요.',false);return};dlXlsx(c)\">⬇ 선택 엑셀</button></div>"}
+if(tab==="출고요청"&&requested.length>0){const chkR=requested.filter(b=>b.checked).length;const allR=filtered.length>0&&filtered.every(b=>b.checked);
+  batchH='<div class="batch"><label class="bchk"><input type=checkbox '+(allR?"checked":"")+" onchange=\"toggleAll()\">전체선택</label><span class=\"bcnt\">"+chkR+"건 선택</span><button class=\"bmail\" onclick=\"openBatchMail()\">📧 선택 일괄 메일</button><button class=\"bxl\" onclick=\"var c=requested.filter(b=>b.checked);if(!c.length){flash('선택해주세요.',false);return};dlXlsx(c)\">⬇ 선택 엑셀</button><button class=\"bxl\" onclick=\"var c=requested.filter(b=>b.checked);if(!c.length){flash('선택해주세요.',false);return};dlBulkUpload(c)\">⬇ 대량발주</button></div>"}
+document.getElementById("batch-area").innerHTML=batchH;
+let h="";
+if(!filtered.length)h='<div class="empty">'+(document.getElementById("sf-vendor").value?"검색 결과가 없습니다.":tab+" 발주서가 없습니다.")+'</div>';
+else filtered.forEach((b,i)=>{h+=renderBlock(b,i)});
+if(tab==="작성중")h+='<button class="add-block" onclick="addBlock()">＋ 거래처 발주서 추가</button>';
+document.getElementById("content").innerHTML=h;save()}
+load();if(!drafts.length)drafts=[mkBlock()];loadMemos();renderMemos();
+document.getElementById("sf-from").value=daysAgo(7);document.getElementById("sf-to").value=daysAgo(0);render();
+_syncing=false;setTimeout(()=>loadFromSheet(),2000);
+setInterval(()=>{if(_syncing)return;fetch(API_URL).then(r=>r.text()).then(txt=>{try{var d=JSON.parse(txt);if(!d)return;
+  if(d.vendors&&d.vendors.length>0)vendors=d.vendors;
+  if(d.products&&d.products.length>0)products=d.products;
+  if(d.requested)requested=d.requested;
+  if(d.completed)completed=d.completed;
+  if(d.memos)memos=d.memos;
+  if(d.dailyN)dailyN=d.dailyN;
+  save();render();renderMemos();updateSyncStatus("\u2713 동기화 ("+new Date().toLocaleTimeString("ko-KR")+")");
+}catch(e){}}).catch(e=>{})},1200000);
+
+</script>
+</body>
+</html>
